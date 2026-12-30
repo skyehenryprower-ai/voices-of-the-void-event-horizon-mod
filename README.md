@@ -2,26 +2,40 @@
 
 Target: **Event Horizon: Space RPG 1.13.2**
 
-This repository contains the design and source data for a T.C.L. and outer-civilizations expansion.
+## Compiled mod
 
-## Current deliverable
+A rebuilt **legacy-format `.ehmod` archive** is available as a ChatGPT attachment in this conversation:
 
-A **faction-only JSON patch** is available in [FactionExpansion](FactionExpansion/). It adds 12 faction definitions using the fields confirmed by the supplied archive: `ItemType`, `Id`, `Name`, and `Color`.
+`Voices_of_the_Void_TCL_Expansion_1.13.2.ehmod`
 
-- Original archive inspected: 1,493 JSON records, 226 image assets, 10 existing factions.
-- Patch created: 12 new faction JSON records, IDs 720001–720012.
-- Total faction definitions represented after merging: 22.
-- Optional distance fields were omitted rather than guessed.
-- [Download the GitHub source archive](https://github.com/skyehenryprower-ai/voices-of-the-void-event-horizon-mod/archive/refs/heads/main.zip) to get the faction JSON files and project documentation. This is source data, not a compiled .mod.
+The archive was rebuilt from the supplied `retromod` base using the legacy Event Horizon XOR-stream + zlib format (not ZIP). It preserves the original content and appends 12 faction records.
 
-## Important limits
+## Included faction expansion
 
-This is **not a complete compiled .mod package**. The original archive is not included in the faction patch. The patch does not add ship records or loadouts, custom art, faction rosters, named star placements, diplomacy links, campaign-start selection, or economy/shop integration. These remain design goals and require additional supported data linking.
+The original 10 factions are retained. The mod adds:
+- T.C.L.
+- Venus Empire
+- Mars People
+- Kitsune Clans
+- Dragon Clans
+- Reptilian Houses
+- Gray Collective
+- Saiyan Empire
+- Freeza Empire
+- Gigas / Universe 2
+- Felegios
+- Insectoids
 
-## Testing
+The added records use `ItemType`, `Id`, `Name`, and `Color`. Optional distance values were omitted rather than guessed.
 
-The 12 standalone JSON files were parsed and checked for unique faction IDs within ItemType 14. **No in-game test has been performed.** The player must test the merged result in Event Horizon 1.13.2.
+## Structural validation
 
-## Design
+- Original database: 1,493 JSON records and 226 image assets.
+- Rebuilt database: 1,505 JSON records and 226 image assets.
+- Factions: 10 original + 12 added = 22.
+- Rebuilt archive was independently decoded, decompressed, and parsed using the legacy archive algorithm.
+- SHA-256: `a36642bc8a93019b8c52c8c8c824d6f41bdbfeed67eead6d4cafc61245316239`.
 
-See [DESIGN.md](DESIGN.md) for faction lore, relationships, and planned visual direction. See [BUILD_REPORT.md](BUILD_REPORT.md) for the exact scope and validation status.
+**No in-game test has been performed.** This is a faction expansion only. Ship rosters, new ship records/art, diplomacy, named star placement, campaign-start selection, and economy/shop integration remain unfinished.
+
+See [BUILD_REPORT.md](BUILD_REPORT.md), [DESIGN.md](DESIGN.md), and [GPT_HANDOFF.md](GPT_HANDOFF.md).
