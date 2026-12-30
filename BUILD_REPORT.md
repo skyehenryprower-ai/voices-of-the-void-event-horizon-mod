@@ -12,11 +12,12 @@
 - 12 faction records (IDs 720001–720012).
 - 24 new ship hull records and 24 matching ship-build records.
 - 12 faction-specific armour modules and 12 component-stat records.
-- 36 technology unlock records.
+- 48 technology unlock records.
+- 12 faction-specific weapons, each with linked weapon and ammunition records.
 - 12 enemy fleet groups (ItemType 18).
 - 12 combat encounter records (ItemType 15).
 - T.C.L. Black Fly starter build added to ItemType 101 StartingShipBuilds, preserving all existing starter choices.
-- Final database: 1,637 JSON records and 226 original image assets.
+- Final database: 1,685 JSON records and 226 original image assets.
 
 ## Ship roster
 
@@ -24,7 +25,7 @@ Each faction receives two playable/encounter-ready hull records based on existin
 
 ## Equipment and technology
 
-Each faction receives one named armour module with a dedicated ItemType 11 component-stat record. Each faction's ItemType 10 progression unlocks its first ship, advanced ship, then signature armour. The new ship builds are based on existing saved game builds, with their ShipId, BuildFaction and IDs updated for the new faction.
+Each faction receives one named weapon with linked ItemType 3 weapon and ItemType 4 ammunition records, plus one named armour module with a dedicated ItemType 11 component-stat record. Each faction's ItemType 10 progression unlocks its first ship, advanced ship, signature weapon, then signature armour. The new ship builds are based on existing saved game builds, with their ShipId, BuildFaction and IDs updated for the new faction.
 
 ## Combat encounters
 
@@ -39,7 +40,7 @@ Each new faction has an ItemType 18 enemy fleet group whose SpecificShips array 
 - Every new ship's IconImage and ModelImage filename was found in the embedded image assets.
 - New ItemType 18 fleet references were checked against ItemType 8 build IDs.
 - Black Fly's starting build ID is 82100000 and is present in ItemType 101 StartingShipBuilds.
-- SHA-256: 9cb6fc8ada2c8ac37e309b2ef7d12256abd65581f36d175424b9db954f23faee.
+- SHA-256: d57fcfa5392fb9ba759963c12650bb10244de7c82efd8163180319150dce351b.
 
 ## Limitations and test status
 
