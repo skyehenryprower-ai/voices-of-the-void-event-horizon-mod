@@ -12,7 +12,7 @@ A **faction-only JSON patch** is available in [FactionExpansion](FactionExpansio
 - Patch created: 12 new faction JSON records, IDs 720001–720012.
 - Total faction definitions represented after merging: 22.
 - Optional distance fields were omitted rather than guessed.
-- The patch ZIP is available from the repository's Code → Download ZIP archive.
+- [Download the GitHub source archive](https://github.com/skyehenryprower-ai/voices-of-the-void-event-horizon-mod/archive/refs/heads/main.zip) to get the faction JSON files and project documentation. This is source data, not a compiled .mod.
 
 ## Important limits
 
