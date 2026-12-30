@@ -4,28 +4,37 @@
 - Repository: https://github.com/skyehenryprower-ai/voices-of-the-void-event-horizon-mod
 - Game: Event Horizon: Space RPG
 - Target: 1.13.2
-- User plays on Android and wants an installable `.ehmod` file. User performs in-game testing; never claim it passed unless user reports it.
+- User plays on Android and performs in-game testing. Never claim it passed unless the user reports it.
 
-## Source archive
-- User-supplied file: `retromod`
+## Source archive and prior build
+- Original user-supplied file: `retromod`.
 - Legacy format: XOR stream + zlib payload.
-- Decoded source: `retromod_unpacked.bin`
-- Contains 1,493 JSON records, 226 images, and 10 ItemType 14 faction records.
-- Preserve the original file.
+- Previously decoded source: `retromod_unpacked.bin`.
+- Original archive contained 1,493 JSON records, 226 images, and 10 ItemType 14 faction records.
+- Prior compiled faction-only build added IDs 720001–720012, preserving original records and assets.
+- Prior rebuilt database: 1,505 JSON records, 226 images, and 22 factions.
+- Prior structural round-trip validation passed; SHA-256: `a36642bc8a93019b8c52c8c8c824d6f41bdbfeed67eead6d4cafc61245316239`.
+- Previous binary attachment exists in the earlier conversation; it is not uploaded as a GitHub release asset.
+- In-game testing has NOT been performed.
 
-## Current compiled artifact
-- `Voices_of_the_Void_TCL_Expansion_1.13.2.ehmod`
-- Rebuilt as a legacy Event Horizon archive, not a ZIP wrapper.
-- Preserves all original records and 226 images.
-- Adds 12 faction definitions, IDs 720001–720012.
-- Result: 1,505 JSON records and 22 factions.
-- Round-trip decode/decompress and JSON parsing passed.
-- SHA-256: `a36642bc8a93019b8c52c8c8c824d6f41bdbfeed67eead6d4cafc61245316239`.
-- Binary is attached in the ChatGPT conversation; no GitHub binary release asset is uploaded.
-- In-game test has NOT been performed.
+## New ship and technology blueprint
+See [SHIP_TECH_BLUEPRINT.md](SHIP_TECH_BLUEPRINT.md).
+- Defines three planned hull roles for each of the 12 factions.
+- T.C.L. Black Fly is planned as a starter scout.
+- Defines non-weapon technology progressions: engines, power systems, shields, sensors, repair, navigation, cargo, and structural upgrades.
+- Contains schema validation gates and record-type mapping.
 
-## Remaining work / boundaries
-- This is a faction expansion, not the full planned T.C.L. content expansion.
-- Named home-star placement, faction diplomacy, campaign-start selection, economy/shop links, custom art, and ship rosters are not implemented.
-- Do not invent schema fields or values.
-- User must perform the final in-game test and report any error exactly.
+## Important unresolved starter decision
+Do not edit ItemType 101 `StartingShipBuilds` until the user confirms whether Black Fly should be an additional selectable starter or replace an existing starter. It can still be added to the T.C.L. fleet roster separately.
+
+## Technical boundaries
+- Ship hulls: ItemType 6.
+- Ship builds: ItemType 8.
+- Equipment: ItemType 1/2.
+- Technology unlocks: ItemType 10.
+- Encounter fleet compositions: ItemType 18.
+- Global starting setup: ItemType 101.
+- Verify every field, ID, dependency, component, hull, and image reference against the actual 1.13.2 source database before writing records.
+- Preserve original content and validate the rebuilt archive by independently decoding it.
+- The original archive and extracted database were not present in the current continuation workspace, so no database-dependent records were fabricated.
+- User performs final in-game tests; never claim they passed without confirmation.
