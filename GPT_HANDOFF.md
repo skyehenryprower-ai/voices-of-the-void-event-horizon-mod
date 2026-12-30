@@ -14,7 +14,7 @@ Voices_of_the_Void_TCL_Expansion_1.13.2_FLEETS.ehmod is compiled in the current 
 - Legacy archive format: zlib payload encrypted with the XOR stream; trailing zero terminator.
 - Original GUID preserved.
 - Original 1,493 JSON records and 226 image assets retained.
-- Final: 1,637 JSON records, 226 images.
+- Final: 1,685 JSON records, 226 images.
 - SHA-256: 9cb6fc8ada2c8ac37e309b2ef7d12256abd65581f36d175424b9db954f23faee.
 - Structural round-trip and JSON parsing passed. Not in-game tested.
 
@@ -22,8 +22,8 @@ Voices_of_the_Void_TCL_Expansion_1.13.2_FLEETS.ehmod is compiled in the current 
 
 - 12 factions: IDs 720001–720012.
 - 24 new ship records and 24 saved ship builds. Models and icon assets reuse embedded in-game ship artwork; engine colours are faction-tinted.
-- 12 faction armour modules and 12 dedicated component-stat records.
-- 36 technology unlock records: two ship unlocks and one signature armour unlock per faction.
+- 12 faction-specific weapons (each with linked weapon and ammunition records), 12 faction armour modules and 12 dedicated component-stat records.
+- 48 technology unlock records: two ship unlocks, one signature weapon and one signature armour unlock per faction.
 - 12 enemy fleet groups and 12 combat encounter records.
 - T.C.L. Black Fly is added as an additional selectable starting ship. Its build ID is 82100000; existing starter options are preserved.
 
