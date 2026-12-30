@@ -39,7 +39,7 @@ Each new faction has an ItemType 18 enemy fleet group whose SpecificShips array 
 - Every new ship's IconImage and ModelImage filename was found in the embedded image assets.
 - New ItemType 18 fleet references were checked against ItemType 8 build IDs.
 - Black Fly's starting build ID is 82100000 and is present in ItemType 101 StartingShipBuilds.
-- SHA-256: 423c68a1cfc950c4b9db70ac95aaeb9cbf66710d070f14021edd6ae911195a32.
+- SHA-256: 9cb6fc8ada2c8ac37e309b2ef7d12256abd65581f36d175424b9db954f23faee.
 
 ## Limitations and test status
 
