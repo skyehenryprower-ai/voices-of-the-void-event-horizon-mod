@@ -4,28 +4,36 @@
 Event Horizon: Space RPG 1.13.2. Source archive: user-supplied `retromod`.
 
 ## Source inspection
-- Decoded the original legacy archive using its XOR-stream and zlib format.
-- Found 1,493 JSON records, 226 image assets, and 10 original ItemType 14 faction records.
-- Original archive was preserved unchanged.
+- Earlier work decoded the original legacy archive using its XOR-stream and zlib format.
+- It contained 1,493 JSON records, 226 image assets, and 10 original ItemType 14 faction records.
+- Original content was preserved in the faction build.
 
-## Compiled mod
+## Compiled faction mod
 - Added 12 ItemType 14 faction records, IDs 720001–720012.
 - Preserved all 1,493 original JSON records and all 226 original images.
 - Rebuilt total: 1,505 JSON records, 226 images, and 22 faction records.
 - Output: `Voices_of_the_Void_TCL_Expansion_1.13.2.ehmod`.
-- Output uses the legacy Event Horizon archive format: serialized database, zlib compression, XOR stream, and trailing terminator. It is not a ZIP file.
+- Legacy archive format: serialized database, zlib compression, XOR stream, and trailing terminator.
 - SHA-256: `a36642bc8a93019b8c52c8c8c824d6f41bdbfeed67eead6d4cafc61245316239`.
 
 ## Structural validation
-- Independently decoded and decompressed the generated archive using the documented legacy extractor algorithm.
-- Confirmed exact round-trip payload match.
-- Parsed all 1,505 JSON records.
-- Confirmed 22 faction records and no duplicate faction IDs.
-- Confirmed all 226 original images remain present.
+- Earlier independent decode/decompress round-trip matched the source payload.
+- All 1,505 JSON records parsed.
+- 22 faction records and no duplicate faction IDs were confirmed.
+- All 226 original images were retained.
 
-## Not completed
-- In-game loading test.
-- Ship records or loadouts, custom ship art, faction-specific rosters, named star placement, diplomacy, campaign-start selection, and economy/shop integration.
+## New design work
+Added [SHIP_TECH_BLUEPRINT.md](SHIP_TECH_BLUEPRINT.md), defining:
+- Three planned ship roles for every faction (36 planned hull concepts).
+- T.C.L. Black Fly as a starter-scout concept.
+- Twelve faction-specific non-weapon technology progressions focused on propulsion, power, shields, sensors, repair, navigation, cargo, and structural systems.
+- Required validation gates for ItemType 6 hulls, ItemType 8 builds, ItemType 1/2 equipment, ItemType 10 unlocks, ItemType 18 encounter fleets, and ItemType 101 starting setup.
+
+## Not implemented in this continuation
+- No new ship hull, build, equipment, technology, encounter, or starting-setup records were compiled.
+- No custom art assets were integrated.
+- No in-game loading or encounter test was performed.
+- The original archive and extracted database were not present in the current working container. The database-dependent implementation was therefore paused rather than fabricating record fields, IDs, or image references.
 
 ## Artifact status
-The compiled `.ehmod` is attached in the ChatGPT conversation. No binary release asset has been uploaded to GitHub. In-game testing remains outstanding.
+The previous compiled faction-only `.ehmod` was attached in the original ChatGPT conversation. No binary release asset is uploaded to GitHub. In-game testing remains outstanding.
