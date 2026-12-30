@@ -16,11 +16,13 @@ The original `retromod` archive has been re-attached in this conversation. Its i
 - Its home star is always called **Urth**.
 - Its principal off-world stronghold is **Bydo Citadel**, a reclaimed ruin with a history tied to the Bydo conflict.
 - T.C.L. favors practical, repairable, modular spacecraft and industrial infrastructure.
-- The species roster now also includes **Feleigios** and **Insectoids**, as requested.
+- The expansion roster includes the **Felegian Star League** and the **Insectoid Chitin Accord**, two new faction concepts.
 
 ## Species and faction roster
 
-See [DESIGN.md](DESIGN.md) for the profiles, relationship intentions, worldbuilding, and 2D art briefs. Canonical traits for Feleigios and Insectoids will be matched to the original game data rather than guessed.
+The design roster includes T.C.L., Venus Empire, Mars People, Kitsune Clans, Dragon Clans, Reptilian Houses, Gray Collective, Saiyan Empire, Freeza Empire, Gigas / Universe 2, the Felegian Star League, and the Insectoid Chitin Accord.
+
+See [DESIGN.md](DESIGN.md) for faction identities, diplomacy intentions, economy themes, and top-down 2D ship art direction. The Felegios and Insectoid faction concepts are original proposals for this expansion; if the game's archive establishes different canonical lore, it takes priority.
 
 ## Compatibility and installation
 
