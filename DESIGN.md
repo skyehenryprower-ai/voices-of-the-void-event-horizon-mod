@@ -4,9 +4,9 @@
 
 Target game: **Event Horizon: Space RPG 1.13.2**.
 
-This document is a design specification, not a claim that these systems are already implemented. The uploaded `retromod` archive is now available for inspection; native records and assets must still be decoded and checked before any playable package can be claimed. Do not invent schema fields or overwrite existing records based on assumptions.
+This document is a design specification, not a claim that these systems are already implemented. The uploaded `retromod` archive is available for inspection, but native records and assets must be decoded and checked before any playable package can be claimed. Do not invent schema fields or overwrite existing records based on assumptions.
 
-The current design work focuses on faction identity, peaceful diplomacy, setting, economy themes, and non-functional 2D ship art direction. Species whose canonical in-game lore has not yet been confirmed are listed without invented backstory.
+The Felegios and Insectoid entries below are **new faction concepts** created for this expansion. Their names are retained as requested. If the original game archive contains established lore or designs for either species, that source material takes priority and these concepts should be adapted rather than treated as canon.
 
 ## T.C.L.
 
@@ -48,11 +48,29 @@ A highly organized, hierarchical civilization. Its visual identity uses smooth, 
 ### Gigas / Universe 2
 A rare, immense cosmic presence represented through geometric megastructures and unusual environmental phenomena. It should feel mysterious and exceptional rather than like an ordinary trade faction.
 
-### Feleigios
-**Newly added to the expansion roster at the user's request.** The species name is recorded as supplied. Its canonical appearance, culture, faction relationships, and ship style must be taken from the game's original data or confirmed references before creating detailed lore or assets; no traits are being guessed here.
+### Felegios — Felegian Star League
+**Faction concept created for this expansion; original-game canon not yet verified.**
 
-### Insectoids
-**Newly added to the expansion roster at the user's request.** Preserve the game's established Insectoid species identity when adapting it. The art brief can use clearly insect-like silhouettes and segmented visual motifs, but specific biology, culture, diplomacy, and faction behavior must be confirmed from the source material before implementation.
+- **Identity:** a cooperative league of independent Felegios settlements linked by trade routes and mutual-aid agreements.
+- **Government and culture:** local communities keep their own customs, while a rotating council coordinates exploration, commerce, and shared defence. The league values negotiation and practical cooperation over conquest.
+- **Palette and visual language:** deep teal, ivory, and copper; clean hull panels, sweeping fin-like shapes, and bright navigation markings. These are proposed art choices, not claims about the species' canonical anatomy.
+- **Home-region concept:** the Lumen Reach, a chain of settled systems connected by well-travelled routes. This is a proposed setting name, not a confirmed in-game location.
+- **Economy theme:** navigation services, survey equipment, civilian modules, trade goods, and dependable ship maintenance.
+- **Diplomacy:** generally open to peaceful trade; prefers negotiated access and mutual agreements. No fixed alliance with T.C.L. is assumed.
+- **AI personality direction:** favour exploration, trade, and cautious responses; avoid initiating conflict without a clear hostile trigger.
+- **Ship art direction:** medium-sized, streamlined top-down silhouettes with readable navigation lights and modular cargo sections. Keep the designs distinct from T.C.L.'s heavier industrial shapes.
+
+### Insectoids — Chitin Accord
+**Faction concept created for this expansion; original-game canon not yet verified.**
+
+- **Identity:** a coordinated civilization of Insectoid worlds, organized as a network of specialist communities rather than a mindless swarm.
+- **Government and culture:** decisions are made through a distributed accord of habitat and colony representatives. Different communities specialize in construction, agriculture, science, navigation, or diplomacy.
+- **Palette and visual language:** dark forest green, amber, and muted bronze; segmented armour-like plating, hexagonal surface patterns, and clearly separated modular sections. These are visual motifs only and do not prescribe biological details.
+- **Home-region concept:** the Myriad Belt, a cluster of densely connected habitats and settled systems. This is a proposed setting name, not a confirmed in-game location.
+- **Economy theme:** habitat components, structural materials, agricultural systems, modular construction parts, and repair supplies.
+- **Diplomacy:** cautious with unfamiliar factions but capable of stable trade and long-term agreements. Avoid treating all Insectoids as automatically hostile.
+- **AI personality direction:** prioritize colony safety and local defence; use measured responses and allow peaceful trade.
+- **Ship art direction:** unmistakably insect-inspired top-down silhouettes with segmented hull sections, compact forward profiles, and modular side structures. Avoid excessive tiny detail that would disappear at normal game scale.
 
 ## Relationship guide
 
@@ -64,7 +82,8 @@ A rare, immense cosmic presence represented through geometric megastructures and
 | T.C.L. ↔ unknown factions | Cautious, non-hostile by default |
 | Venus Empire ↔ neighboring powers | Expansionist pressure and political tension |
 | Freeza Empire ↔ respectful partners | Pragmatic cooperation is possible |
-| Feleigios / Insectoids ↔ other factions | Preserve source-game relationships until verified |
+| Felegian Star League ↔ other factions | Open to trade; no preset alliance assumed |
+| Chitin Accord ↔ other factions | Cautious but trade-capable; no preset hostility |
 
 These are narrative intentions. They must be mapped to real game diplomacy fields only after the source format is confirmed.
 
@@ -87,8 +106,8 @@ All ship concepts are **top-down 2D sprites** or modular layout illustrations, n
 - **Freeza Empire:** smooth, standardized, pale hulls with restrained purple accents.
 - **Gigas:** enormous geometric structures that communicate scale and unfamiliarity.
 - **Venus Empire:** asymmetric, organic, colonial silhouettes.
-- **Feleigios:** defer to the original game's species artwork and ship silhouettes once identified in the archive.
-- **Insectoids:** insect-inspired top-down silhouettes with segmented visual patterning; match the original game's established designs rather than inventing new biological details.
+- **Felegian Star League:** streamlined teal-and-ivory craft with navigation markings and modular cargo sections.
+- **Chitin Accord:** segmented green-and-amber hulls with hexagonal patterning and modular side sections.
 
 ## Technical workflow
 
