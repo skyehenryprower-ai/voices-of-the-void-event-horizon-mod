@@ -4,26 +4,28 @@
 - Repository: https://github.com/skyehenryprower-ai/voices-of-the-void-event-horizon-mod
 - Game: Event Horizon: Space RPG
 - Target: 1.13.2
-- User plays on Android and wants a direct GitHub download when a complete release is genuinely available.
-- User performs in-game testing. Never claim in-game testing passed unless the user reports it.
+- User plays on Android and wants an installable `.ehmod` file. User performs in-game testing; never claim it passed unless user reports it.
 
-## Verified source archive inspection
+## Source archive
 - User-supplied file: `retromod`
-- Decoded with the legacy archive format and parsed successfully.
-- Contains 1,493 JSON records, 226 image assets, and 10 ItemType 14 faction records.
-- Preserve the original file; do not overwrite it.
+- Legacy format: XOR stream + zlib payload.
+- Decoded source: `retromod_unpacked.bin`
+- Contains 1,493 JSON records, 226 images, and 10 ItemType 14 faction records.
+- Preserve the original file.
 
-## Current deliverable
-- A faction-only source patch exists under `FactionExpansion/`.
-- It adds 12 ItemType 14 records, IDs 720001–720012: T.C.L., Venus Empire, Mars People, Kitsune Clans, Dragon Clans, Reptilian Houses, Gray Collective, Saiyan Empire, Freeza Empire, Gigas / Universe 2, Felegios, and Insectoids.
-- Only fields confirmed from the supplied Faction records are used: ItemType, Id, Name, Color.
-- Optional distance values are intentionally omitted rather than guessed.
-- Patch ZIP contains only those faction JSONs, manifest, and install notes. It is not a compiled full .mod and does not include the original archive.
+## Current compiled artifact
+- `Voices_of_the_Void_TCL_Expansion_1.13.2.ehmod`
+- Rebuilt as a legacy Event Horizon archive, not a ZIP wrapper.
+- Preserves all original records and 226 images.
+- Adds 12 faction definitions, IDs 720001–720012.
+- Result: 1,505 JSON records and 22 factions.
+- Round-trip decode/decompress and JSON parsing passed.
+- SHA-256: `a36642bc8a93019b8c52c8c8c824d6f41bdbfeed67eead6d4cafc61245316239`.
+- Binary is attached in the ChatGPT conversation; no GitHub binary release asset is uploaded.
+- In-game test has NOT been performed.
 
 ## Remaining work / boundaries
-- Do not claim a complete playable mod exists.
-- Do not invent schema fields or values.
+- This is a faction expansion, not the full planned T.C.L. content expansion.
 - Named home-star placement, faction diplomacy, campaign-start selection, economy/shop links, custom art, and ship rosters are not implemented.
-- Do not modify combat equipment or loadouts.
-- Any future full build must preserve the original data, validate all JSON and archive structure, and clearly separate structural validation from in-game testing.
-- User must perform the final in-game test.
+- Do not invent schema fields or values.
+- User must perform the final in-game test and report any error exactly.
