@@ -1,37 +1,46 @@
 # Event Horizon: Space RPG — T.C.L. & Species Expansion
 
-> The GitHub repository name is **Voices of the Void Event Horizon Mod**. The project described here targets **Event Horizon: Space RPG, version 1.13.2**; the repository name is only the hosting label.
+> The GitHub repository name is **Voices of the Void Event Horizon Mod**. The project targets **Event Horizon: Space RPG, version 1.13.2**.
 
-This repository is the source workspace for an original faction-and-world expansion centered on T.C.L., its allies, rival civilizations, and additional species.
+This repository contains the source notes and faction-data work for an original expansion centered on T.C.L. and additional civilizations.
 
 ## Project status
 
-**Design/source workspace — not yet a playable mod release.**
+**Faction-data test build created; not yet verified in-game.**
 
-The original `retromod` archive has been re-attached in this conversation. Its internal format has not yet been decoded or validated, so no claim of native compatibility or in-game testing is being made.
+The supplied `retromod` archive was decoded, its original records and 226 image assets were preserved, and 12 new faction definitions were appended using the game's documented Faction fields. The rebuilt package passed a local archive round-trip and JSON parsing check. This is a structural validation only, not an in-game test.
 
-## Core setting
+## Included faction definitions
 
-- T.C.L. is a navy-blue and orange rebel faction.
-- Its home star is always called **Urth**.
-- Its principal off-world stronghold is **Bydo Citadel**, a reclaimed ruin with a history tied to the Bydo conflict.
-- T.C.L. favors practical, repairable, modular spacecraft and industrial infrastructure.
-- The expansion roster includes the **Felegian Star League** and the **Insectoid Chitin Accord**, two new faction concepts.
+The original 10 factions are preserved. The build adds:
 
-## Species and faction roster
+- T.C.L.
+- Venus Empire
+- Mars People
+- Kitsune Clans
+- Dragon Clans
+- Reptilian Houses
+- Gray Collective
+- Saiyan Empire
+- Freeza Empire
+- Gigas / Universe 2
+- Felegios
+- Insectoids
 
-The design roster includes T.C.L., Venus Empire, Mars People, Kitsune Clans, Dragon Clans, Reptilian Houses, Gray Collective, Saiyan Empire, Freeza Empire, Gigas / Universe 2, the Felegian Star League, and the Insectoid Chitin Accord.
+Each added entry uses the confirmed faction data fields: name, colour, home-star distance range, and wandering-ship distance range.
 
-See [DESIGN.md](DESIGN.md) for faction identities, diplomacy intentions, economy themes, and top-down 2D ship art direction. The Felegios and Insectoid faction concepts are original proposals for this expansion; if the game's archive establishes different canonical lore, it takes priority.
+## Important implementation limits
 
-## Compatibility and installation
+The current game faction schema does not expose a named home-star field, faction-to-faction diplomacy, or custom campaign-start faction selection. Those requested features are therefore documented as design goals, not falsely marked as implemented. The new factions also do not yet have dedicated ship rosters, map placements, or custom art wired into game records.
 
-No installable package is published yet. Do not place these design documents in the game's mod folder and expect them to load. A playable release requires:
-1. Inspection of the uploaded `retromod` archive and its actual data schema and asset formats.
-2. Implementation using only fields and formats confirmed by the archive.
-3. Validation of archive structure, identifiers, and references.
-4. A clearly labelled test build. In-game testing remains for the player.
+No in-game testing has been performed; that remains for the player.
 
-## Contributions and assets
+## Files
 
-Use original or properly licensed artwork. Pop-culture references are visual inspiration only; final names, insignias, and assets should be original or appropriately licensed.
+- [Faction and world design](DESIGN.md)
+- [Build and validation report](BUILD_REPORT.md)
+
+## Download status
+
+The rebuilt `.mod` test package has been generated in the current ChatGPT session, but a GitHub binary release asset has not been published. The repository's automatic ZIP download contains the documentation and build notes, not the mod binary.
+
