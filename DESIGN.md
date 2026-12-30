@@ -4,9 +4,9 @@
 
 Target game: **Event Horizon: Space RPG 1.13.2**.
 
-This document is a design specification, not a claim that these systems are already implemented. The actual `retromod` source archive must be inspected before writing native records. Do not invent schema fields or overwrite existing records based on assumptions.
+This document is a design specification, not a claim that these systems are already implemented. The uploaded `retromod` archive is now available for inspection; native records and assets must still be decoded and checked before any playable package can be claimed. Do not invent schema fields or overwrite existing records based on assumptions.
 
-The current design work focuses on faction identity, peaceful diplomacy, setting, economy themes, and non-functional 2D ship art direction. It does not define real-world weapon construction or tactical use.
+The current design work focuses on faction identity, peaceful diplomacy, setting, economy themes, and non-functional 2D ship art direction. Species whose canonical in-game lore has not yet been confirmed are listed without invented backstory.
 
 ## T.C.L.
 
@@ -48,6 +48,12 @@ A highly organized, hierarchical civilization. Its visual identity uses smooth, 
 ### Gigas / Universe 2
 A rare, immense cosmic presence represented through geometric megastructures and unusual environmental phenomena. It should feel mysterious and exceptional rather than like an ordinary trade faction.
 
+### Feleigios
+**Newly added to the expansion roster at the user's request.** The species name is recorded as supplied. Its canonical appearance, culture, faction relationships, and ship style must be taken from the game's original data or confirmed references before creating detailed lore or assets; no traits are being guessed here.
+
+### Insectoids
+**Newly added to the expansion roster at the user's request.** Preserve the game's established Insectoid species identity when adapting it. The art brief can use clearly insect-like silhouettes and segmented visual motifs, but specific biology, culture, diplomacy, and faction behavior must be confirmed from the source material before implementation.
+
 ## Relationship guide
 
 | Pairing | Intended relationship |
@@ -58,6 +64,7 @@ A rare, immense cosmic presence represented through geometric megastructures and
 | T.C.L. ↔ unknown factions | Cautious, non-hostile by default |
 | Venus Empire ↔ neighboring powers | Expansionist pressure and political tension |
 | Freeza Empire ↔ respectful partners | Pragmatic cooperation is possible |
+| Feleigios / Insectoids ↔ other factions | Preserve source-game relationships until verified |
 
 These are narrative intentions. They must be mapped to real game diplomacy fields only after the source format is confirmed.
 
@@ -65,7 +72,7 @@ These are narrative intentions. They must be mapped to real game diplomacy field
 
 All ship concepts are **top-down 2D sprites** or modular layout illustrations, not 3D models. Silhouettes should remain readable at the game's normal display scale.
 
-- **T.C.L. industrial craft:** navy/orange panels, visible service sections, modular storage, twin-engine visual language, and repair access.
+- **T.C.L. industrial craft:** navy/orange panels, visible service sections, modular storage, paired propulsion visual language, and repair access.
 - **Black Fly:** compact, angular T.C.L. patrol/destroyer silhouette with a recognizable central spine and paired propulsion pods.
 - **Space Pyramid:** large arrowhead/pyramid silhouette with a strong central hull and separated external support modules.
 - **Jaws Dune Eater:** huge segmented industrial silhouette with a broad jaw-like prow; the design should read as a heavy boss-class vessel without relying on copied source artwork.
@@ -80,10 +87,12 @@ All ship concepts are **top-down 2D sprites** or modular layout illustrations, n
 - **Freeza Empire:** smooth, standardized, pale hulls with restrained purple accents.
 - **Gigas:** enormous geometric structures that communicate scale and unfamiliarity.
 - **Venus Empire:** asymmetric, organic, colonial silhouettes.
+- **Feleigios:** defer to the original game's species artwork and ship silhouettes once identified in the archive.
+- **Insectoids:** insect-inspired top-down silhouettes with segmented visual patterning; match the original game's established designs rather than inventing new biological details.
 
-## Technical workflow once the source archive is available
+## Technical workflow
 
-1. Inventory the archive and identify its real file structure.
+1. Inventory the uploaded archive and identify its real file structure.
 2. Preserve all original records and assets.
 3. Confirm the exact schema for factions, ships, layouts, shops, and diplomacy.
 4. Add only records supported by that schema; avoid guessed fields.
@@ -91,6 +100,6 @@ All ship concepts are **top-down 2D sprites** or modular layout illustrations, n
 6. Validate file references, identifiers, and archive integrity.
 7. Package a clearly labelled test build. No claim of in-game testing will be made unless a real game test is performed.
 
-## Current blocker
+## Current status
 
-The original `retromod` archive has not been uploaded into this active work session. Until it is available, this repository can contain design/source documentation, but cannot honestly be called a finished or verified game mod.
+The original `retromod` archive has been re-attached in this conversation. Its internal format has not yet been decoded or validated, so the repository currently contains design documentation rather than a playable mod build.
