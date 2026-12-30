@@ -154,3 +154,40 @@ The following are design-stage unlock ladders. They are intentionally limited to
 - The roster names, technology identities, and non-weapon progression concepts are designed here.
 - Ship hull records, utility equipment records, tech-tree records, fleet encounter links, custom art, and Black Fly starter integration are **not yet implemented**.
 - The exact original source archive and extracted database were not present in the current working container during this continuation, so no database-dependent records have been fabricated.
+
+
+## T.C.L. Jaws — Cybernetic Dune Worm
+
+**Approved creature-ship concept:** Jaws is a colossal cybernetic dune worm built as a T.C.L. heavy assault organism. He is not a conventional ship with a jaw attached; his long segmented body, living organs, and cybernetic armour form one integrated battlefield creature.
+
+- **Silhouette:** enormous sand-worm body with a broad reinforced head, a circular multi-layer jaw, segmented armour plates, and visible mechanical reinforcements along the spine and underside.
+- **Cybernetic organs:** fictional nuclear-charged bio-reactor organs provide his internal power. They are represented as sealed, game-world energy organs and do not use real-world nuclear engineering.
+- **Main attack — Devourer Bite:** Jaws lunges with his huge reinforced jaw to catch and disable or consume small enemy craft within his attack zone. This is his signature anti-small-ship attack.
+- **Defence:** exceptionally high hull integrity and armour, reinforced segments, and strong resistance to sustained incoming damage. His immense bulk makes him slow to turn and less agile than ordinary ships.
+- **Power identity:** T.C.L. nuclear technology is faction-specific. Jaws uses a fictional internal fusion-organ power system, not a generic upgrade available to other factions.
+- **Battle role:** armoured predator / heavy assault unit. He absorbs pressure, controls space around his head, and punishes small craft that approach too closely.
+- **Balance guardrail:** extreme durability is offset by low manoeuvrability, a large target profile, and a close-range signature attack. Devourer Bite must not be treated as a universal long-range weapon.
+
+### Jaws' planned game-data package
+
+| Record area | Planned content | Status |
+|---|---|---|
+| Hull / creature record | Large segmented cybernetic worm body and faction T.C.L. assignment | Design approved; schema and model reference unverified |
+| Main attack | Devourer Bite, close-range anti-small-craft behaviour | Design approved; engine support unverified |
+| Durability | Very high hull integrity and armour | Design approved; balance values not set |
+| Power | Fictional nuclear-charged cybernetic organs | Design approved; equipment implementation unverified |
+| Encounter fleets | T.C.L. heavy assault appearance where appropriate | Not implemented |
+| Art / model | Original cybernetic dune-worm silhouette | Not created |
+
+## T.C.L. Metal Black — Military Heavy Ship
+
+Metal Black is a separate T.C.L. military design, not a militarized Black Fly. Its approved identity is a sleek black military hull using T.C.L.-exclusive twin fusion engines, reinforced aluminium armour, a Thermonuclear Ray, and either a Nuclear Missile System or the experimental Black Hole Missile. These remain fictional game technologies; no real-world weapon specifications are part of the design.
+
+Planned technology progression:
+1. Fusion Engine Mk I.
+2. Reinforced Aluminium Armour.
+3. Thermonuclear Ray.
+4. Nuclear Missile System.
+5. Experimental Black Hole Missile.
+
+Metal Black and Jaws have distinct roles: Metal Black is a purpose-built military combat ship; Jaws is a living cybernetic siege predator.
