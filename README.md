@@ -1,46 +1,27 @@
 # Event Horizon: Space RPG — T.C.L. & Species Expansion
 
-> The GitHub repository name is **Voices of the Void Event Horizon Mod**. The project targets **Event Horizon: Space RPG, version 1.13.2**.
+Target: **Event Horizon: Space RPG 1.13.2**
 
-This repository contains the source notes and faction-data work for an original expansion centered on T.C.L. and additional civilizations.
+This repository contains the design and source data for a T.C.L. and outer-civilizations expansion.
 
-## Project status
+## Current deliverable
 
-**Faction-data test build created; not yet verified in-game.**
+A **faction-only JSON patch** is available in [FactionExpansion](FactionExpansion/). It adds 12 faction definitions using the fields confirmed by the supplied archive: `ItemType`, `Id`, `Name`, and `Color`.
 
-The supplied `retromod` archive was decoded, its original records and 226 image assets were preserved, and 12 new faction definitions were appended using the game's documented Faction fields. The rebuilt package passed a local archive round-trip and JSON parsing check. This is a structural validation only, not an in-game test.
+- Original archive inspected: 1,493 JSON records, 226 image assets, 10 existing factions.
+- Patch created: 12 new faction JSON records, IDs 720001–720012.
+- Total faction definitions represented after merging: 22.
+- Optional distance fields were omitted rather than guessed.
+- The patch ZIP is available from the repository's Code → Download ZIP archive.
 
-## Included faction definitions
+## Important limits
 
-The original 10 factions are preserved. The build adds:
+This is **not a complete compiled .mod package**. The original archive is not included in the faction patch. The patch does not add ship records or loadouts, custom art, faction rosters, named star placements, diplomacy links, campaign-start selection, or economy/shop integration. These remain design goals and require additional supported data linking.
 
-- T.C.L.
-- Venus Empire
-- Mars People
-- Kitsune Clans
-- Dragon Clans
-- Reptilian Houses
-- Gray Collective
-- Saiyan Empire
-- Freeza Empire
-- Gigas / Universe 2
-- Felegios
-- Insectoids
+## Testing
 
-Each added entry uses the confirmed faction data fields: name, colour, home-star distance range, and wandering-ship distance range.
+The 12 standalone JSON files were parsed and checked for unique faction IDs within ItemType 14. **No in-game test has been performed.** The player must test the merged result in Event Horizon 1.13.2.
 
-## Important implementation limits
+## Design
 
-The current game faction schema does not expose a named home-star field, faction-to-faction diplomacy, or custom campaign-start faction selection. Those requested features are therefore documented as design goals, not falsely marked as implemented. The new factions also do not yet have dedicated ship rosters, map placements, or custom art wired into game records.
-
-No in-game testing has been performed; that remains for the player.
-
-## Files
-
-- [Faction and world design](DESIGN.md)
-- [Build and validation report](BUILD_REPORT.md)
-
-## Download status
-
-The rebuilt `.mod` test package has been generated in the current ChatGPT session, but a GitHub binary release asset has not been published. The repository's automatic ZIP download contains the documentation and build notes, not the mod binary.
-
+See [DESIGN.md](DESIGN.md) for faction lore, relationships, and planned visual direction. See [BUILD_REPORT.md](BUILD_REPORT.md) for the exact scope and validation status.
