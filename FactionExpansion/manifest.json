@@ -1,0 +1,31 @@
+{
+  "target": "Event Horizon: Space RPG 1.13.2",
+  "kind": "Faction-only JSON patch",
+  "added_factions": 12,
+  "faction_ids": [
+    720001,
+    720002,
+    720003,
+    720004,
+    720005,
+    720006,
+    720007,
+    720008,
+    720009,
+    720010,
+    720011,
+    720012
+  ],
+  "fields_used": [
+    "ItemType",
+    "Id",
+    "Name",
+    "Color"
+  ],
+  "notes": [
+    "Standalone faction source records derived from the project's design table.",
+    "Optional distance values are omitted rather than guessed.",
+    "This is not a complete compiled .mod package.",
+    "No in-game test has been performed."
+  ]
+}
