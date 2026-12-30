@@ -1,39 +1,49 @@
-# Build Report — T.C.L. Faction Expansion
+# Build Report — T.C.L. & Species Expansion
 
-## Target
-Event Horizon: Space RPG 1.13.2. Source archive: user-supplied `retromod`.
+## Target and source
 
-## Source inspection
-- Earlier work decoded the original legacy archive using its XOR-stream and zlib format.
-- It contained 1,493 JSON records, 226 image assets, and 10 original ItemType 14 faction records.
-- Original content was preserved in the faction build.
+- Game: Event Horizon: Space RPG 1.13.2.
+- Source: user-supplied retromod legacy archive.
+- Original source payload: 1,493 JSON records, 226 image assets, 10 faction records.
+- Original GUID preserved.
 
-## Compiled faction mod
-- Added 12 ItemType 14 faction records, IDs 720001–720012.
-- Preserved all 1,493 original JSON records and all 226 original images.
-- Rebuilt total: 1,505 JSON records, 226 images, and 22 faction records.
-- Output: `Voices_of_the_Void_TCL_Expansion_1.13.2.ehmod`.
-- Legacy archive format: serialized database, zlib compression, XOR stream, and trailing terminator.
-- SHA-256: `a36642bc8a93019b8c52c8c8c824d6f41bdbfeed67eead6d4cafc61245316239`.
+## Compiled expansion
+
+- 12 faction records (IDs 720001–720012).
+- 24 new ship hull records and 24 matching ship-build records.
+- 12 faction-specific armour modules and 12 component-stat records.
+- 36 technology unlock records.
+- 12 enemy fleet groups (ItemType 18).
+- 12 combat encounter records (ItemType 15).
+- T.C.L. Black Fly starter build added to ItemType 101 StartingShipBuilds, preserving all existing starter choices.
+- Final database: 1,637 JSON records and 226 original image assets.
+
+## Ship roster
+
+Each faction receives two playable/encounter-ready hull records based on existing in-game ships. Their model and icon references reuse image assets already embedded in the source archive. The T.C.L. Black Fly is based on the existing R9 hull artwork; the second T.C.L. ship is the Night Heron.
+
+## Equipment and technology
+
+Each faction receives one named armour module with a dedicated ItemType 11 component-stat record. Each faction's ItemType 10 progression unlocks its first ship, advanced ship, then signature armour. The new ship builds are based on existing saved game builds, with their ShipId, BuildFaction and IDs updated for the new faction.
+
+## Combat encounters
+
+Each new faction has an ItemType 18 enemy fleet group whose SpecificShips array points to the new saved build IDs. A matching ItemType 15 combat event references that fleet group. The event structure is cloned from an existing combat encounter template; its faction message, enemy reference, level and weight are updated. The encounter uses an existing valid loot table.
 
 ## Structural validation
-- Earlier independent decode/decompress round-trip matched the source payload.
-- All 1,505 JSON records parsed.
-- 22 faction records and no duplicate faction IDs were confirmed.
-- All 226 original images were retained.
 
-## New design work
-Added [SHIP_TECH_BLUEPRINT.md](SHIP_TECH_BLUEPRINT.md), defining:
-- Three planned ship roles for every faction (36 planned hull concepts).
-- T.C.L. Black Fly as a starter-scout concept.
-- Twelve faction-specific non-weapon technology progressions focused on propulsion, power, shields, sensors, repair, navigation, cargo, and structural systems.
-- Required validation gates for ItemType 6 hulls, ItemType 8 builds, ItemType 1/2 equipment, ItemType 10 unlocks, ItemType 18 encounter fleets, and ItemType 101 starting setup.
+- Archive re-serialized using the legacy zlib + XOR-stream envelope and trailing terminator.
+- Independent decode/decompress round-trip passed.
+- All JSON records parsed.
+- All 226 original images retained.
+- Every new ship's IconImage and ModelImage filename was found in the embedded image assets.
+- New ItemType 18 fleet references were checked against ItemType 8 build IDs.
+- Black Fly's starting build ID is 82100000 and is present in ItemType 101 StartingShipBuilds.
+- SHA-256: 423c68a1cfc950c4b9db70ac95aaeb9cbf66710d070f14021edd6ae911195a32.
 
-## Not implemented in this continuation
-- No new ship hull, build, equipment, technology, encounter, or starting-setup records were compiled.
-- No custom art assets were integrated.
-- No in-game loading or encounter test was performed.
-- The original archive and extracted database were not present in the current working container. The database-dependent implementation was therefore paused rather than fabricating record fields, IDs, or image references.
+## Limitations and test status
 
-## Artifact status
-The previous compiled faction-only `.ehmod` was attached in the original ChatGPT conversation. No binary release asset is uploaded to GitHub. In-game testing remains outstanding.
+- No new painted sprites or custom 3D ship meshes were produced; existing in-game hull models are reused as requested.
+- No in-game test was performed. Android loading, tech-tree display, starter selection, ship rendering, and random encounter behavior still require user testing.
+- A structurally valid record reference does not prove every runtime-specific game rule is satisfied.
+- The binary is available as a ChatGPT attachment, not as a GitHub release asset.
