@@ -4,20 +4,18 @@
 
 Target game: **Event Horizon: Space RPG 1.13.2**.
 
-This document is a design specification, not a claim that these systems are already implemented. The uploaded `retromod` archive is available for inspection, but native records and assets must be decoded and checked before any playable package can be claimed. Do not invent schema fields or overwrite existing records based on assumptions.
-
-The Felegios and Insectoid entries below are **new faction concepts** created for this expansion. Their names are retained as requested. If the original game archive contains established lore or designs for either species, that source material takes priority and these concepts should be adapted rather than treated as canon.
+This document distinguishes implemented faction records from planned lore and content. The supplied `retromod` archive was decoded and rebuilt with 12 new ItemType 14 faction records. All original records and image assets were preserved. The rebuilt archive passed a local structural round-trip and JSON parsing check, but has not been tested in the game.
 
 ## T.C.L.
 
 - **Identity:** independent rebel civilization with a practical, survival-oriented industrial culture.
 - **Palette:** dark navy blue, orange, charcoal, and restrained warm-metal accents.
-- **Home star:** Urth.
-- **Capital stronghold:** Bydo Citadel, a reclaimed space ruin outside the home system.
+- **Home star:** Urth (lore intention; the confirmed faction record schema has no named-home-star field).
+- **Capital stronghold:** Bydo Citadel, a reclaimed space ruin outside the home system (lore intention).
 - **Culture:** resourceful, defensive, technically inventive, and protective of allied communities.
-- **Economy theme:** abundant industrial supplies, repair materials, modular ship parts, and legacy spacecraft.
-- **Diplomacy:** strongly cooperative with the Mars People and Kitsune Clans; peaceful with Dragon Clans; cautious toward unfamiliar powers.
-- **AI personality direction:** prioritize territorial defense and de-escalation; do not make the faction initiate hostility toward peaceful neighbors.
+- **Economy theme:** industrial supplies, repair materials, modular ship parts, and legacy spacecraft (planned).
+- **Diplomacy:** strongly cooperative with the Mars People and Kitsune Clans; peaceful with Dragon Clans (planned; no confirmed faction relationship field in the Faction record schema).
+- **AI personality direction:** territorial defense and de-escalation (planned; not implemented by the faction record alone).
 
 ## Other civilizations
 
@@ -49,30 +47,12 @@ A highly organized, hierarchical civilization. Its visual identity uses smooth, 
 A rare, immense cosmic presence represented through geometric megastructures and unusual environmental phenomena. It should feel mysterious and exceptional rather than like an ordinary trade faction.
 
 ### Felegios — Felegian Star League
-**Faction concept created for this expansion; original-game canon not yet verified.**
-
-- **Identity:** a cooperative league of independent Felegios settlements linked by trade routes and mutual-aid agreements.
-- **Government and culture:** local communities keep their own customs, while a rotating council coordinates exploration, commerce, and shared defence. The league values negotiation and practical cooperation over conquest.
-- **Palette and visual language:** deep teal, ivory, and copper; clean hull panels, sweeping fin-like shapes, and bright navigation markings. These are proposed art choices, not claims about the species' canonical anatomy.
-- **Home-region concept:** the Lumen Reach, a chain of settled systems connected by well-travelled routes. This is a proposed setting name, not a confirmed in-game location.
-- **Economy theme:** navigation services, survey equipment, civilian modules, trade goods, and dependable ship maintenance.
-- **Diplomacy:** generally open to peaceful trade; prefers negotiated access and mutual agreements. No fixed alliance with T.C.L. is assumed.
-- **AI personality direction:** favour exploration, trade, and cautious responses; avoid initiating conflict without a clear hostile trigger.
-- **Ship art direction:** medium-sized, streamlined top-down silhouettes with readable navigation lights and modular cargo sections. Keep the designs distinct from T.C.L.'s heavier industrial shapes.
+An original expansion concept for the Felegios species. The proposed identity is a cooperative league of independent settlements linked by trade routes and mutual-aid agreements. Suggested palette: deep teal, ivory, and copper. Proposed economy theme: navigation services, survey equipment, civilian modules, and maintenance. This is proposed lore, not verified original-game canon.
 
 ### Insectoids — Chitin Accord
-**Faction concept created for this expansion; original-game canon not yet verified.**
+An original expansion concept for the Insectoid species. The proposed identity is a network of specialist communities coordinated through a shared accord. Suggested palette: forest green, amber, and bronze, with segmented and hexagonal visual motifs. Proposed economy theme: habitat components, structural materials, and modular construction. This is proposed lore, not verified original-game canon.
 
-- **Identity:** a coordinated civilization of Insectoid worlds, organized as a network of specialist communities rather than a mindless swarm.
-- **Government and culture:** decisions are made through a distributed accord of habitat and colony representatives. Different communities specialize in construction, agriculture, science, navigation, or diplomacy.
-- **Palette and visual language:** dark forest green, amber, and muted bronze; segmented armour-like plating, hexagonal surface patterns, and clearly separated modular sections. These are visual motifs only and do not prescribe biological details.
-- **Home-region concept:** the Myriad Belt, a cluster of densely connected habitats and settled systems. This is a proposed setting name, not a confirmed in-game location.
-- **Economy theme:** habitat components, structural materials, agricultural systems, modular construction parts, and repair supplies.
-- **Diplomacy:** cautious with unfamiliar factions but capable of stable trade and long-term agreements. Avoid treating all Insectoids as automatically hostile.
-- **AI personality direction:** prioritize colony safety and local defence; use measured responses and allow peaceful trade.
-- **Ship art direction:** unmistakably insect-inspired top-down silhouettes with segmented hull sections, compact forward profiles, and modular side structures. Avoid excessive tiny detail that would disappear at normal game scale.
-
-## Relationship guide
+## Relationship guide (planned, not implemented)
 
 | Pairing | Intended relationship |
 |---|---|
@@ -82,21 +62,21 @@ A rare, immense cosmic presence represented through geometric megastructures and
 | T.C.L. ↔ unknown factions | Cautious, non-hostile by default |
 | Venus Empire ↔ neighboring powers | Expansionist pressure and political tension |
 | Freeza Empire ↔ respectful partners | Pragmatic cooperation is possible |
-| Felegian Star League ↔ other factions | Open to trade; no preset alliance assumed |
-| Chitin Accord ↔ other factions | Cautious but trade-capable; no preset hostility |
+| Felegios ↔ other factions | Open to trade; no preset alliance assumed |
+| Insectoids ↔ other factions | Cautious but trade-capable; no preset hostility |
 
-These are narrative intentions. They must be mapped to real game diplomacy fields only after the source format is confirmed.
+The current Faction record schema does not provide faction-to-faction relationship fields. These intentions remain design notes until a supported diplomacy mechanism is confirmed.
 
-## 2D spacecraft art direction
+## 2D spacecraft art direction (planned)
 
-All ship concepts are **top-down 2D sprites** or modular layout illustrations, not 3D models. Silhouettes should remain readable at the game's normal display scale.
+All ship concepts are top-down 2D sprites or modular layout illustrations. These art briefs are not yet wired into new game ship records.
 
-- **T.C.L. industrial craft:** navy/orange panels, visible service sections, modular storage, paired propulsion visual language, and repair access.
-- **Black Fly:** compact, angular T.C.L. patrol/destroyer silhouette with a recognizable central spine and paired propulsion pods.
+- **T.C.L. industrial craft:** navy/orange panels, visible service sections, modular storage, and repair access.
+- **Black Fly:** compact, angular T.C.L. silhouette with a recognizable central spine and paired propulsion pods.
 - **Space Pyramid:** large arrowhead/pyramid silhouette with a strong central hull and separated external support modules.
-- **Jaws Dune Eater:** huge segmented industrial silhouette with a broad jaw-like prow; the design should read as a heavy boss-class vessel without relying on copied source artwork.
+- **Jaws Dune Eater:** huge segmented industrial silhouette with a broad jaw-like prow.
 - **Meteor Pod:** small deployable support-craft silhouette, visually distinct from ordinary ships.
-- **Bydo Hunter:** a separate orange, alien-organic themed catalogue concept; it must not reuse or replace the existing ship named Hunter.
+- **Bydo Hunter:** separate orange, alien-organic themed catalogue concept; distinct from the existing ship named Hunter.
 - **Mars People:** rounded, flowing silhouettes with soft transitions.
 - **Kitsune Clans:** elegant, swept silhouettes with balanced proportions.
 - **Dragon Clans:** broad monumental hulls with scale-like surface patterning.
@@ -109,16 +89,34 @@ All ship concepts are **top-down 2D sprites** or modular layout illustrations, n
 - **Felegian Star League:** streamlined teal-and-ivory craft with navigation markings and modular cargo sections.
 - **Chitin Accord:** segmented green-and-amber hulls with hexagonal patterning and modular side sections.
 
-## Technical workflow
+## Implemented faction data
 
-1. Inventory the uploaded archive and identify its real file structure.
-2. Preserve all original records and assets.
-3. Confirm the exact schema for factions, ships, layouts, shops, and diplomacy.
-4. Add only records supported by that schema; avoid guessed fields.
-5. Create original 2D art assets in the game's accepted formats and dimensions.
-6. Validate file references, identifiers, and archive integrity.
-7. Package a clearly labelled test build. No claim of in-game testing will be made unless a real game test is performed.
+The rebuilt test package preserves the original 10 faction records and adds these 12 new records:
 
-## Current status
+| ID | Faction | Colour |
+|---:|---|---|
+| 720001 | T.C.L. | `#123B66` |
+| 720002 | Venus Empire | `#9E315A` |
+| 720003 | Mars People | `#3F9EA8` |
+| 720004 | Kitsune Clans | `#D98A35` |
+| 720005 | Dragon Clans | `#8D4A2F` |
+| 720006 | Reptilian Houses | `#647A3B` |
+| 720007 | Gray Collective | `#8996A5` |
+| 720008 | Saiyan Empire | `#D8A52B` |
+| 720009 | Freeza Empire | `#8156B7` |
+| 720010 | Gigas / Universe 2 | `#4A3C85` |
+| 720011 | Felegios | `#2A8D8A` |
+| 720012 | Insectoids | `#6C842C` |
 
-The original `retromod` archive has been re-attached in this conversation. Its internal format has not yet been decoded or validated, so the repository currently contains design documentation rather than a playable mod build.
+The records use the confirmed fields `Name`, `Color`, `HomeStarDistance`, `HomeStarDistanceMax`, `WanderingShipsDistance`, and `WanderingShipsDistanceMax`. The official schema also defines additional flags, but none were guessed into these records.
+
+## Technical workflow and status
+
+1. Decoded the supplied original archive using its format's XOR stream and zlib payload.
+2. Preserved the original metadata, all original structured records, and all 226 image assets.
+3. Added 12 faction definitions using fields confirmed by the game's Faction schema.
+4. Rebuilt the original archive format.
+5. Re-opened the rebuilt archive, decompressed it, parsed every JSON record, and verified 22 total faction records.
+
+**Not completed:** in-game test, named star placement, campaign-start faction selection, faction diplomacy, custom ship rosters, new ship art integration, and shop/economy integration. These require additional game schemas and record linking beyond the faction record itself.
+
