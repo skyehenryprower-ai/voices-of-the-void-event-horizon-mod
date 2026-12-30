@@ -15,7 +15,7 @@ Voices_of_the_Void_TCL_Expansion_1.13.2_FLEETS.ehmod is compiled in the current 
 - Original GUID preserved.
 - Original 1,493 JSON records and 226 image assets retained.
 - Final: 1,637 JSON records, 226 images.
-- SHA-256: 423c68a1cfc950c4b9db70ac95aaeb9cbf66710d070f14021edd6ae911195a32.
+- SHA-256: 9cb6fc8ada2c8ac37e309b2ef7d12256abd65581f36d175424b9db954f23faee.
 - Structural round-trip and JSON parsing passed. Not in-game tested.
 
 ## Added content
