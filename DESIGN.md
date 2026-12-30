@@ -4,7 +4,7 @@
 
 Target game: **Event Horizon: Space RPG 1.13.2**.
 
-This document distinguishes implemented faction records from planned lore and content. The supplied `retromod` archive was decoded and rebuilt with 12 new ItemType 14 faction records. All original records and image assets were preserved. The rebuilt archive passed a local structural round-trip and JSON parsing check, but has not been tested in the game.
+This document distinguishes the faction-only source patch from planned lore and content. The supplied `retromod` archive was decoded and inspected (1,493 JSON records, 226 image assets, and 10 original faction records). A separate patch containing 12 new ItemType 14 faction JSON files was created. The full archive was not rebuilt into a compiled .mod package, and no in-game test has been performed.
 
 ## T.C.L.
 
@@ -91,7 +91,7 @@ All ship concepts are top-down 2D sprites or modular layout illustrations. These
 
 ## Implemented faction data
 
-The rebuilt test package preserves the original 10 faction records and adds these 12 new records:
+The separate faction patch defines these 12 proposed new records (the original archive has 10 faction records):
 
 | ID | Faction | Colour |
 |---:|---|---|
@@ -108,15 +108,13 @@ The rebuilt test package preserves the original 10 faction records and adds thes
 | 720011 | Felegios | `#2A8D8A` |
 | 720012 | Insectoids | `#6C842C` |
 
-The records use the confirmed fields `Name`, `Color`, `HomeStarDistance`, `HomeStarDistanceMax`, `WanderingShipsDistance`, and `WanderingShipsDistanceMax`. The official schema also defines additional flags, but none were guessed into these records.
+The patch JSONs use only `ItemType`, `Id`, `Name`, and `Color`, fields evidenced by the supplied archive's existing faction records. Optional distance values and other flags are omitted rather than guessed.
 
 ## Technical workflow and status
 
-1. Decoded the supplied original archive using its format's XOR stream and zlib payload.
-2. Preserved the original metadata, all original structured records, and all 226 image assets.
-3. Added 12 faction definitions using fields confirmed by the game's Faction schema.
-4. Rebuilt the original archive format.
-5. Re-opened the rebuilt archive, decompressed it, parsed every JSON record, and verified 22 total faction records.
+1. Decoded and inspected the supplied archive using its legacy XOR stream and zlib payload.
+2. Counted 1,493 JSON records, 226 images, and 10 original faction records.
+3. Created 12 standalone faction JSON records from the project design table.
+4. Parsed and checked all 12 patch JSON files and confirmed their IDs do not collide with existing ItemType 14 faction IDs.
 
-**Not completed:** in-game test, named star placement, campaign-start faction selection, faction diplomacy, custom ship rosters, new ship art integration, and shop/economy integration. These require additional game schemas and record linking beyond the faction record itself.
-
+**Not completed:** a full compiled .mod, in-game test, named star placement, campaign-start faction selection, faction diplomacy, ship rosters, new ship art integration, and shop/economy integration.
