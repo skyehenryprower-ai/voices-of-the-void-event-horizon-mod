@@ -12,14 +12,14 @@ The binary is attached in the ChatGPT conversation, not uploaded as a GitHub rel
 
 - 12 faction definitions (T.C.L., Venus Empire, Mars People, Kitsune Clans, Dragon Clans, Reptilian Houses, Gray Collective, Saiyan Empire, Freeza Empire, Gigas / Universe 2, Felegios, Insectoids).
 - 24 faction ship records and 24 matching saved ship builds. These reuse existing in-game hull artwork/models as requested; engine colours are faction-tinted.
-- 12 faction-specific armour modules with individual component-stat records.
-- 36 technology unlock records (two ship unlocks and one signature armour unlock per faction).
+- 12 faction-specific weapons (with weapon and ammunition records) plus 12 faction-specific armour modules with individual component-stat records.
+- 48 technology unlock records (two ship unlocks, one signature weapon, and one signature armour unlock per faction).
 - 12 encounter fleet groups and 12 combat encounter records. Each fleet references the newly created saved ship builds.
 - T.C.L. **Black Fly** added as an additional selectable starting ship without removing the existing starter choices.
 
 ## Validation
 
-- 1,637 JSON records parsed after rebuilding.
+- 1,685 JSON records parsed after rebuilding.
 - All 226 original embedded image assets retained.
 - All new ship model/icon image references checked against embedded assets.
 - New encounter fleet entries checked against valid ship-build IDs.
