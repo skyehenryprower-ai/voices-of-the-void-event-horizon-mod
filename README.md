@@ -2,35 +2,43 @@
 
 Target: **Event Horizon: Space RPG 1.13.2**
 
-## Latest compiled build
+## Repository status
 
-The latest local artifact is **Voices_of_the_Void_TCL_Expansion_1.13.2_FLEETS.ehmod**. It was rebuilt from the user-supplied retromod legacy archive. The original GUID and original content/assets are preserved.
+This repository currently contains design documents and a 12-faction JSON source patch. It does **not** currently contain the compiled `.ehmod` package or the original `retromod` source archive. Therefore there is no verified GitHub mod download or release asset yet.
 
-The binary is attached in the ChatGPT conversation, not uploaded as a GitHub release asset.
+The previous handoff and build notes contained conflicting claims about a compiled build. The current repository contents were inspected on 2026-12-30; the actual tree contains documentation and the faction JSON patch only. Treat this README as the authoritative repository status.
 
-## Added content
+## Faction source patch
 
-- 12 faction definitions (T.C.L., Venus Empire, Mars People, Kitsune Clans, Dragon Clans, Reptilian Houses, Gray Collective, Saiyan Empire, Freeza Empire, Gigas / Universe 2, Felegios, Insectoids).
-- 24 faction ship records and 24 matching saved ship builds. These reuse existing in-game hull artwork/models as requested; engine colours are faction-tinted.
-- 12 faction-specific weapons (with weapon and ammunition records) plus 12 faction-specific armour modules with individual component-stat records.
-- 48 technology unlock records (two ship unlocks, one signature weapon, and one signature armour unlock per faction).
-- 12 encounter fleet groups and 12 combat encounter records. Each fleet references the newly created saved ship builds.
-- T.C.L. **Black Fly** added as an additional selectable starting ship without removing the existing starter choices.
+The `FactionExpansion/` directory contains 12 standalone ItemType 14 faction records:
 
-## Validation
+- T.C.L.
+- Venus Empire
+- Mars People
+- Kitsune Clans
+- Dragon Clans
+- Reptilian Houses
+- Gray Collective
+- Saiyan Empire
+- Freeza Empire
+- Gigas / Universe 2
+- Felegios
+- Insectoids
 
-- 1,685 JSON records parsed after rebuilding.
-- All 226 original embedded image assets retained.
-- All new ship model/icon image references checked against embedded assets.
-- New encounter fleet entries checked against valid ship-build IDs.
-- Black Fly starting-build reference checked.
-- Legacy archive decoded and decompressed after rebuilding; JSON and record parsing passed.
-- SHA-256: 9cb6fc8ada2c8ac37e309b2ef7d12256abd65581f36d175424b9db954f23faee.
+These files are source definitions, not a complete installable mod. They must be merged into a compatible Event Horizon database/archive only after the original source archive and format are available.
 
-**Not in-game tested.** The user must test the build in Event Horizon 1.13.2 on Android. Structural validation does not guarantee the game accepts every new record.
+## Design scope
 
-## Art limitations
+The design documents describe the requested fleets, ship concepts, weapons, armour, technology progression, encounters, diplomacy, economy, and faction lore. These design goals must not be mistaken for implemented game content.
 
-The new ships use existing game models and image assets rather than newly drawn sprites or new 3D models. The faction armour items and technology/encounter records are newly authored. Further custom art can replace the reused hull visuals later.
+Current known boundary:
+- No compiled package is present in this repository.
+- No custom ship sprites or 3D meshes are present.
+- No verified in-game implementation of diplomacy, home-star placement, campaign faction selection, or shop/economy changes is present.
+- No Android runtime test has been performed.
 
-See BUILD_REPORT.md, DESIGN.md, SHIP_TECH_BLUEPRINT.md, and GPT_HANDOFF.md.
+## Required input to finish the actual mod
+
+Restore or re-upload the original `retromod` archive (or the latest compiled `.ehmod` plus editable source). The archive is necessary to preserve the original GUID, existing records, images, and game-specific serialization. Once available, the build can be reconstructed and structurally validated. Android in-game testing remains the user's task.
+
+See `GPT_HANDOFF.md`, `BUILD_REPORT.md`, `DESIGN.md`, and `SHIP_TECH_BLUEPRINT.md`.
