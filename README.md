@@ -25,7 +25,7 @@ The binary is attached in the ChatGPT conversation, not uploaded as a GitHub rel
 - New encounter fleet entries checked against valid ship-build IDs.
 - Black Fly starting-build reference checked.
 - Legacy archive decoded and decompressed after rebuilding; JSON and record parsing passed.
-- SHA-256: 423c68a1cfc950c4b9db70ac95aaeb9cbf66710d070f14021edd6ae911195a32.
+- SHA-256: 9cb6fc8ada2c8ac37e309b2ef7d12256abd65581f36d175424b9db954f23faee.
 
 **Not in-game tested.** The user must test the build in Event Horizon 1.13.2 on Android. Structural validation does not guarantee the game accepts every new record.
 
