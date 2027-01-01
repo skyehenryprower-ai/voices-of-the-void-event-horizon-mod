@@ -21,7 +21,7 @@ The `FactionExpansion/` directory contains 12 standalone ItemType 14 faction rec
 - Gray Collective
 - Saiyan Empire
 - Freeza Empire
-- Gigas / Universe 2
+- Giygas Rift Entity (legacy faction ID 720010 reserved pending archive/schema review)
 - Felegios
 - Insectoids
 
@@ -29,7 +29,7 @@ These files are source definitions, not a complete installable mod. They must be
 
 ## Design scope
 
-The design documents describe the requested fleets, ship concepts, weapons, armour, technology progression, encounters, diplomacy, economy, and faction lore. These design goals must not be mistaken for implemented game content.
+The design documents describe the requested fleets, ship concepts, weapons, armour, technology progression, encounters, diplomacy, economy, and faction lore. The former Gigas / Universe 2 geometric-fleet concept is now redesigned in the design catalogues as a unique Giygas-inspired red cosmic-ghost encounter. It is not specified as a conventional fleet or shop faction. The existing ID 720010 remains reserved until the original archive confirms the correct encounter/faction record relationship. These design goals must not be mistaken for implemented game content.
 
 Current known boundary:
 - No compiled package is present in this repository.
