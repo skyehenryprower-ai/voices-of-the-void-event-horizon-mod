@@ -17,7 +17,7 @@ Verified source inventory:
 
 The original source file was not modified. A structured extraction ZIP was created in an earlier conversation as `RetroMod_extracted_source_audit.zip`.
 
-See **[SOURCE_ARCHIVE_AUDIT.md](SOURCE_ARCHIVE_AUDIT.md)** for the confirmed record templates, faction inventory, serialization findings and remaining integration sequence.
+See **[SOURCE_ARCHIVE_AUDIT.md](SOURCE_ARCHIVE_AUDIT.md)** for the confirmed record templates, faction inventory and serialization findings. See **[INTEGRATION_PLAN.md](INTEGRATION_PLAN.md)** for the staged integration gates and current blockers.
 
 ## Faction expansion
 
