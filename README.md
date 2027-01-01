@@ -15,7 +15,7 @@ Verified source inventory:
 - 247 components and 268 technology unlock records;
 - existing weapons, ammunition, devices, encounters, effects, settings and loot records.
 
-The original source file was not modified. A structured extraction ZIP was created in the current conversation as `RetroMod_extracted_source_audit.zip`.
+The original source file was not modified. A structured extraction ZIP was created in an earlier conversation as `RetroMod_extracted_source_audit.zip`.
 
 See **[SOURCE_ARCHIVE_AUDIT.md](SOURCE_ARCHIVE_AUDIT.md)** for the confirmed record templates, faction inventory, serialization findings and remaining integration sequence.
 
@@ -37,6 +37,8 @@ The `FactionExpansion/` directory contains 12 standalone ItemType 14 source defi
 
 The source archive currently has 10 ItemType 14 factions. The proposed new IDs do not collide with those existing faction IDs. The 12 definitions still need to be integrated with faction-owned ships, equipment, builds and technology records before they form a complete playable expansion.
 
+A GitHub Actions workflow now checks the faction JSON source fragments for valid JSON, required fields, ItemType 14 and unique expected IDs. Run it from the **Actions** tab or inspect its status after a push. This is source validation only; it does not compile an `.ehmod` or test game activation.
+
 ## Design scope
 
 The design documents describe the requested fleets, ship concepts, weapons, armour, technology progression, encounters, diplomacy, economy and faction lore. The former Gigas / Universe 2 geometric-fleet concept is redesigned as a unique Giygas-inspired red cosmic-ghost encounter, not a conventional fleet or routine shop faction.
@@ -52,7 +54,6 @@ The design documents describe the requested fleets, ship concepts, weapons, armo
 
 The user will perform Android in-game testing after a candidate build is produced.
 
-
 ## Activation failure investigation
 
-The current user-reported startup fallback (mod begins loading, then the game returns to the default configuration) is documented in [ACTIVATION_FAILURE_INVESTIGATION.md](ACTIVATION_FAILURE_INVESTIGATION.md). The investigation confirms that the repository does not contain the original source archive or a compiled `.ehmod`; the 12 faction JSON files alone cannot be rebuilt into a valid full mod. No activation fix or in-game success is claimed.
+The current user-reported startup fallback (mod begins loading, then the game returns to the default configuration) is documented in [ACTIVATION_FAILURE_INVESTIGATION.md](ACTIVATION_FAILURE_INVESTIGATION.md). The activation cause is not confirmed. The original source archive is required for a controlled rebuild; the 12 faction JSON files alone cannot be rebuilt into a valid full mod. No activation fix or in-game success is claimed.
