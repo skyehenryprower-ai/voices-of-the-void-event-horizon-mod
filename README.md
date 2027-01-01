@@ -44,4 +44,4 @@ The latest package audit confirms successful container decoding and JSON parsing
 
 The reported issue is that the game registers the mod and begins loading, then returns to the default game configuration. The archive itself is readable and its JSON records parse, so the cause may be a game-level database reference or initialization incompatibility rather than basic file corruption.
 
-The activation cause is **not yet confirmed**. No in-game success is claimed. Android runtime testing remains with the user.
+The activation cause is **not yet confirmed**. Public compiler/editor source shows a newer AES-GCM envelope than the legacy XOR/zlib envelope identified in the uploaded package; this is a compatibility risk, not proof of the cause. Exact 1.13.2 loader support remains unverified. No in-game success is claimed. Android runtime testing remains with the user.
