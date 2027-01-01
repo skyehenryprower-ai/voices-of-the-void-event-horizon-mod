@@ -30,7 +30,7 @@ Earlier documentation described a compiled package and validation totals. Those 
 | Repository tree inspected | PASS |
 | 12 faction JSON source files present | PASS |
 | Faction IDs 720001–720012 documented | PASS |
-| Full original archive available | BLOCKED |
+| Supplied `.ehmod` attachment present | PASS (conversation attachment only) |\n| Archive format decoded / integrity verified | BLOCKED |\n| Original editable source / compatible codec | BLOCKED |
 | Full archive rebuilt | NOT VERIFIED |
 | Game record references validated | NOT VERIFIED |
 | Compiled `.ehmod` produced | NOT PRESENT |
