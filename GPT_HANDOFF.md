@@ -4,7 +4,7 @@
 - Repository: https://github.com/skyehenryprower-ai/voices-of-the-void-event-horizon-mod
 - Target: **Event Horizon: Space RPG 1.13.2**
 - User plays on Android and performs in-game testing. Never claim a runtime test passed unless the user reports it.
-- Original source archive was called `retromod` and was supplied in an earlier conversation. It is not currently present in the accessible conversation files or this repository tree.
+- A 21,088,394-byte file named `Voices_of_the_Void_TCL_Expansion_1.13.2_named.ehmod` is available as a current conversation attachment. Basic inspection identifies it only as opaque binary data: no recognizable ZIP/container header or readable record strings were found, and byte entropy is 8.0 bits/byte. This does not establish the exact encryption or serialization. The original editable `retromod` source and a compatible decoder/encoder are still missing.
 
 ## Verified repository state (2026-12-30)
 The GitHub repository currently contains Markdown design/handoff/build documents and 12 small faction JSON files under `FactionExpansion/`. It does **not** contain:
@@ -45,7 +45,7 @@ Factions:
 - Requested ship concepts include Black Fly, Space Pyramid, Jaws Dune Eater, Meteor Pod and Bydo Hunter. These remain design targets until actual supported records/assets are added.\n- The former Gigas / Universe 2 geometric fleet has been redesigned as a unique Giygas-inspired red cosmic-ghost space-monster encounter: Distant Echo, Red Apparition, Cosmic Distortion and Rift Heart. It should not receive a conventional seven-ship fleet or routine shop inventory. Keep legacy faction ID 720010 reserved until the real archive schema confirms whether it maps to an encounter, faction, or both. Encounter abilities/rewards remain concepts until supported ItemType/event fields are verified.
 
 ## Remaining work — blocked by missing source archive
-1. Obtain the original `retromod` archive or latest editable source package. Do not recreate or overwrite the game database from guessed schemas.
+1. Obtain the original editable `retromod` source archive or a compatible decoder/encoder for the supplied `.ehmod`. Do not recreate or overwrite the game database from guessed schemas.
 2. Inspect the actual archive format, original GUID, record templates, embedded image assets, and existing IDs.
 3. Integrate the 12 faction definitions without collisions.
 4. Add and validate ship hull/build records, equipment and ammunition, armour/component stats, technology unlocks, encounter fleets/events, and any supported starting-faction/starting-ship configuration.
