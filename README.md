@@ -37,7 +37,7 @@ The `FactionExpansion/` directory contains 12 standalone ItemType 14 source defi
 
 The source archive currently has 10 ItemType 14 factions. The proposed new IDs do not collide with those existing faction IDs. The 12 definitions still need to be integrated with faction-owned ships, equipment, builds and technology records before they form a complete playable expansion.
 
-A GitHub Actions workflow now checks the faction JSON source fragments for valid JSON, required fields, ItemType 14 and unique expected IDs. Run it from the **Actions** tab or inspect its status after a push. This is source validation only; it does not compile an `.ehmod` or test game activation.
+A GitHub Actions workflow now checks the faction JSON source fragments for valid JSON, required fields, ItemType 14 and unique expected IDs. The first run completed successfully; see **[VALIDATION_STATUS.md](VALIDATION_STATUS.md)** for the recorded result. This is source validation only; it does not compile an `.ehmod` or test game activation.
 
 ## Design scope
 
