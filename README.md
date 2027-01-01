@@ -56,4 +56,4 @@ The user will perform Android in-game testing after a candidate build is produce
 
 ## Activation failure investigation
 
-The current user-reported startup fallback (mod begins loading, then the game returns to the default configuration) is documented in [ACTIVATION_FAILURE_INVESTIGATION.md](ACTIVATION_FAILURE_INVESTIGATION.md). The activation cause is not confirmed. The original source archive is required for a controlled rebuild; the 12 faction JSON files alone cannot be rebuilt into a valid full mod. No activation fix or in-game success is claimed.
+The current user-reported startup fallback (mod begins loading, then the game returns to the default configuration) is documented in [ACTIVATION_FAILURE_INVESTIGATION.md](ACTIVATION_FAILURE_INVESTIGATION.md). The activation cause is not confirmed. The controlled recovery sequence and exact missing source requirement are documented in [ACTIVATION_FIX_CONTROLLED_RECOVERY.md](ACTIVATION_FIX_CONTROLLED_RECOVERY.md). The original source archive is required for a controlled rebuild; the 12 faction JSON files alone cannot be rebuilt into a valid full mod. No activation fix or in-game success is claimed.
