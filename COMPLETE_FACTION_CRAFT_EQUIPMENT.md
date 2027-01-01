@@ -330,38 +330,44 @@
 
 ---
 
-# 10. Gigas / Universe 2 — Geometric Systems
-**Palette:** iridescent violet, electric blue, black glass and white. **Design:** impossible-looking geometry, faceted surfaces, floating nodes and modular polyhedral structures.
+# 10. Gigas / Universe 2 — Giygas Rift Entity
+**Role:** rare cosmic-horror boss encounter, not a conventional empire fleet. Replace the former clean geometric-construct identity with a terrifying red, ghostlike cosmic presence inspired by the visual mood of Giygas in *EarthBound / Mother 2*. This is an original game encounter interpretation, not a literal recreation of the character.
 
-### Craft
-1. **Shardling** — small faceted probe.
-2. **Prism Node** — fast geometric interceptor.
-3. **Orbit Spindle** — compact patrol craft.
-4. **Null Geometry** — specialist line ship.
-5. **Axiom Vessel** — heavy combat platform.
-6. **Event Monolith** — mobile support and field-control structure.
-7. **Universe Gate** — enormous capital platform and fleet anchor.
+### Visual redesign
+- **Core silhouette:** an immense, floating, half-formed apparition suspended in a red-black spatial rupture. Its outline should feel almost humanoid at a distance, but never resolve into an ordinary person or a normal spacecraft.
+- **Colour:** saturated blood-red and hot crimson energy, black void shadows, occasional pale pink-white flashes and sparse cold-violet edges. Avoid the former indigo geometric palette as the dominant look.
+- **Surface:** turbulent cloudlike layers, translucent ghost veils, warped ripples and irregular luminous bands. No conventional metal plating, cockpit, wings or engine nacelles.
+- **Face / focal feature:** an indistinct mask-like suggestion formed by negative space and light, not a detailed realistic face. Keep it uncanny, abstract and readable at small game scale.
+- **Scale:** the entity should dwarf ordinary ships. The encounter arena can show only part of its full presence, with the rest fading into a rift or off-screen.
+- **Motion language:** slow drifting, impossible turns, pulsing distortion and brief phase-like flickers. Its movement should feel supernatural rather than mechanically propelled.
+- **Encounter presentation:** use a darkened starfield, red spatial distortion and a small number of floating fragments or echoes. The environment should communicate a singular anomaly, not a populated faction system.
 
-### Weapons
-- **Prism Ray:** refracted energy shot.
-- **Harmonic Pulse:** area energy pulse.
-- **Facet Shard Projector:** multi-directional projectile effect.
-- **Foldline Beam:** precision beam with unusual firing pattern.
-- **Axiom Collapse Field:** high-tier fictional area-control weapon.
+### Encounter forms / phases
+1. **Distant Echo** — a remote apparition visible through the rift; mostly a sensor and atmosphere event, establishing the threat.
+2. **Red Apparition** — the entity becomes visible as a large spectral presence. Its outline shifts and the surrounding space ripples.
+3. **Cosmic Distortion** — the silhouette breaks into overlapping red veils and false positions; the player must read the encounter cues rather than fight a normal ship.
+4. **Rift Heart** — final encounter state, with a concentrated luminous core surrounded by a vast ghostlike outline. End the encounter through the game's supported boss/event resolution system.
 
-### Defence
-- **Tesseract Frame:** reinforced geometric hull.
-- **Harmonic Shield Field:** stable energy protection.
-- **Facet Deflection Array:** redirects part of incoming energy.
-- **Foldspace Decoy:** creates false position readings.
-- **Infinite Spire Ward:** heavy capital defence field.
+### Encounter abilities (fictional gameplay effects)
+- **Rift Pulse:** broad, clearly telegraphed energy shockwave; primarily an area-control boss move.
+- **Red Echoes:** creates temporary false sensor contacts and decoy silhouettes.
+- **Spatial Veil:** briefly obscures the entity's exact position.
+- **Dread Field:** applies a temporary sensor/handling penalty to nearby player craft.
+- **Reality Flare:** a slow, high-visibility burst that gives the player a clear warning window.
+- **Phase Shift:** relocates the encounter target between supported positions or phases; never assume unsupported teleport mechanics.
 
-### Engines, power and fuel
-- **Fold-Path Navigator:** unusual route-planning propulsion system.
-- **Prism Vector Drive:** faceted high-efficiency drive.
-- **Prism Capacitor:** faction power/fuel reserve.
-- **Harmonic Charge Cell:** shield-support energy store.
-- **Infinite Spire Core:** capital-ship power system.
+### Encounter-only equipment and rewards
+- **Rift Shard:** rare research/collection reward, not ordinary fuel.
+- **Echo Lens:** sensor component concept that detects false contacts.
+- **Phase-Scarred Plating:** optional cosmetic or defensive salvage reward if the game supports it.
+- **Red Veil Residue:** encounter resource for research or crafting, not a real-world material.
+
+### Integration rules
+- Do not give this entity a conventional seven-ship faction fleet, ordinary shop stock or routine patrol spawns.
+- Treat it as a unique boss/space-monster encounter with dedicated event fleet and encounter-stage records only if the actual game schema supports them.
+- Do not assume a boss health bar, phase scripting, arena effects, teleportation or custom shaders exist. Map the concept onto verified Event Horizon 1.13.2 event and component capabilities.
+- Keep the original Gigas / Universe 2 faction ID reserved until the source archive reveals whether it is better represented as a faction, a unique encounter, or both.
+- Preserve the recognizable red cosmic-ghost horror mood without copying exact game sprites or artwork.
 
 ---
 
