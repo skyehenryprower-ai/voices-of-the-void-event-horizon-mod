@@ -118,17 +118,17 @@ Scope: all 12 factions in the Voices of the Void expansion. This document preser
 - **Imperial Dreadnought** — rare command flagship with clean, symmetrical surfaces.
 **Technology identity:** polished, uniform, centrally standardized spacecraft. Respectful diplomatic partners can be treated pragmatically, consistent with the faction's established lore.
 
-## 10. Gigas / Universe 2 — immense and mysterious cosmic presence
-**Palette:** indigo, violet, near-black, cold white.
-**Fleet roster:**
-- **Shardling** — tiny geometric fragment or probe.
-- **Prism Node** — small angular observation craft.
-- **Orbit Spindle** — ringed or nested geometric patrol structure.
-- **Null Geometry** — medium-sized mobile construct with unusual negative-space silhouette.
-- **Axiom Vessel** — large angular research or transit structure.
-- **Event Monolith** — immense mobile megastructure.
-- **Universe Gate** — unique rare structure-scale flagship or encounter object.
-**Technology identity:** nested geometry, immense scale and sparse luminous seams. Use few units and strong silhouettes so this faction feels exceptional rather than like a conventional empire.
+## 10. Giygas Rift Entity — unique cosmic-ghost encounter
+**Role:** rare space-monster / cosmic-horror boss encounter, not a conventional faction fleet.
+**Visual identity:** a colossal red apparition inspired by the unsettling cosmic-ghost mood of Giygas in *EarthBound / Mother 2*. Use a floating, half-formed silhouette in a red-black spatial rupture, turbulent crimson veils, warped light, pale pink-white flashes and a vague mask-like focal shape. It should not look like a geometric battleship, a metal ship or a normal biological creature.
+**Encounter forms:**
+- **Distant Echo** — a faint apparition detected through a spatial anomaly.
+- **Red Apparition** — the full ghostlike presence emerges, dwarfing nearby craft.
+- **Cosmic Distortion** — overlapping red veils and false sensor positions obscure its location.
+- **Rift Heart** — a concentrated luminous core surrounded by the vast spectral outline, used as the final encounter state.
+**Encounter abilities:** telegraphed Rift Pulse shockwave; Red Echo decoy contacts; Spatial Veil concealment; Dread Field sensor/handling disruption; slow-warning Reality Flare; phase changes only where supported by the game's event system.
+**Encounter rewards:** Rift Shard research item, Echo Lens sensor component and optional Phase-Scarred Plating salvage.
+**Production rules:** do not create ordinary patrol ships, standard shop stock or a conventional seven-ship fleet for this entity. Treat it as a unique encounter with dedicated event records only if supported by the actual 1.13.2 schema. The exact phase scripting, visual distortion and boss presentation must be adapted to verified game capabilities. Preserve the existing Gigas / Universe 2 faction ID until the source archive confirms whether the entity is best represented as an encounter, faction, or both. This is an original encounter interpretation, not a direct copy of the original game artwork.
 
 ## 11. Felegios — Felegian Star League
 **Palette:** deep teal, ivory, copper.
