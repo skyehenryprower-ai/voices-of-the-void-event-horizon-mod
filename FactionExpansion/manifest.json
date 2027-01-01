@@ -25,6 +25,7 @@
   "notes": [
     "Standalone faction source records derived from the project's design table.",
     "Optional distance values are omitted rather than guessed.",
+    "ID 720010 is labelled Giygas Rift Entity as a compatibility placeholder; design intent is a unique cosmic-horror encounter, not a normal fleet or shop faction.",
     "This is not a complete compiled .mod package.",
     "No in-game test has been performed."
   ]
