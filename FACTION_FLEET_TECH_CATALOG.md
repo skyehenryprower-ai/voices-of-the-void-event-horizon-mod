@@ -88,11 +88,19 @@ Black Talon is the pursuit specialist; Black Fly is civilian utility; Westland R
 **Fleet:** **Frost Needle** — standardized scout/interceptor; **Imperial Crest** — main line cruiser; **Cold Throne** — command carrier.  
 **Identity:** standardized components, predictable performance, centralized control, and fleet logistics.
 
-## 10. Gigas / Universe 2 — Geometric Systems
-**Faction ID:** 720010  
-**Technology:** Prism Capacitor (I), Tesseract Frame (I), Fold-Path Navigator (II), Harmonic Shield Field (II), Infinite Spire Core (III).  
-**Fleet:** **Prism Seed** — geometric probe/interceptor; **Tesseract** — versatile mid-size line hull; **Infinite Spire** — large support structure.  
-**Identity:** geometric modularity, high-capacity energy storage, stable fields, and unusual navigation.
+## 10. Giygas Rift Entity — unique cosmic-ghost encounter
+**Reserved legacy faction ID:** 720010 (retain only until the original archive confirms whether this entity must remain attached to a faction record).  
+**Role:** rare space-monster / cosmic-horror encounter, not a conventional fleet or ordinary faction shop.
+
+**Visual identity:** a colossal red apparition inspired by the cosmic-ghost horror mood of Giygas in *EarthBound / Mother 2*. Use a floating, half-formed silhouette inside a red-black spatial rupture, turbulent crimson veils, warped light, pale pink-white flashes and an indistinct mask-like focal shape. It must not read as a geometric battleship or normal biological creature.
+
+**Encounter stages:** Distant Echo (sensor anomaly); Red Apparition (full spectral presence); Cosmic Distortion (overlapping veils and false contacts); Rift Heart (concentrated luminous core surrounded by the vast apparition).
+
+**Encounter abilities:** telegraphed Rift Pulse; Red Echo decoy contacts; Spatial Veil concealment; Dread Field sensor/handling disruption; slow-warning Reality Flare; Phase Shift only where supported by the actual event system.
+
+**Encounter rewards:** Rift Shard research item, Echo Lens sensor component and optional Phase-Scarred Plating salvage, subject to supported item types.
+
+**Implementation rule:** no ordinary patrol ships, standard shop stock or geometric fleet. Represent this as dedicated encounter/event records only if verified 1.13.2 schemas support them. Do not assume custom shaders, teleportation, boss health bars or multi-stage scripting. Preserve ID 720010 until the source archive establishes the correct record relationship.
 
 ## 11. Felegios — Star League Exploration
 **Faction ID:** 720011  
@@ -114,8 +122,8 @@ Black Talon is the pursuit specialist; Black Fly is civilian utility; Westland R
 | Armour / durability | T.C.L. Jaws, Dragon Clans, Reptilian Houses |
 | Sensors / information | Gray Collective, Kitsune Clans, Mars People |
 | Repair / logistics | Venus Empire, Reptilian Houses, Felegios, Insectoids |
-| Power / defensive fields | T.C.L., Mars People, Gigas / Universe 2, Freeza Empire |
-| Heavy siege / command | T.C.L. Pyramid, Dragon Clans, Freeza Empire, Gigas / Universe 2 |
+| Power / defensive fields | T.C.L., Mars People, Freeza Empire; Giygas encounter effects are event-only |
+| Heavy siege / command | T.C.L. Pyramid, Dragon Clans, Freeza Empire |
 
 ## Implementation order and validation checklist
 
