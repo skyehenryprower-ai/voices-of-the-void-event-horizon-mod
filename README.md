@@ -51,3 +51,8 @@ The design documents describe the requested fleets, ship concepts, weapons, armo
 - No Android runtime test has been performed.
 
 The user will perform Android in-game testing after a candidate build is produced.
+
+
+## Activation failure investigation
+
+The current user-reported startup fallback (mod begins loading, then the game returns to the default configuration) is documented in [ACTIVATION_FAILURE_INVESTIGATION.md](ACTIVATION_FAILURE_INVESTIGATION.md). The investigation confirms that the repository does not contain the original source archive or a compiled `.ehmod`; the 12 faction JSON files alone cannot be rebuilt into a valid full mod. No activation fix or in-game success is claimed.
