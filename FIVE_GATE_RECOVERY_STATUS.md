@@ -4,45 +4,49 @@ Date: 2027-01-01
 Target: Event Horizon: Space RPG 1.13.2 (Android)  
 Package: `Voices_of_the_Void_TCL_Expansion_1.13.2_all_factions_boosted.ehmod`
 
-This is the consolidated result for requested tasks 3, 4 and 5. It distinguishes verified source research from build/runtime work that has not been performed.
+This tracks the activation-recovery work and separates source research from checks that require direct access to the exact uploaded binary or the target Android game loader.
 
-## Task 3 — establish the container format accepted by the target build
+## Task 3 — establish the accepted container format
 
-**Status: PARTIAL — exact 1.13.2 Android loader compatibility is not proven.**
+**Status: BETTER CHARACTERIZED, BUT TARGET LOADER COMPATIBILITY IS STILL UNCONFIRMED.**
 
-The prior audit of the user's latest package identified a legacy XOR-obfuscated zlib envelope. Public current compiler/editor sources document a different authenticated encrypted envelope. This is a real compatibility difference and a plausible cause of the reported fallback, but it is not proof that the target Android 1.13.2 loader rejects the legacy envelope.
+New source inspection of the public Event Horizon Mod Extractor implementation identified three parser branches:
+- V8+ container: magic `0xDADABA5E`, version 1, wrapped-key/AES-GCM envelope, then zlib decompression;
+- legacy headered container: magic `0xDA7ABA5E`, legacy XOR stream, then zlib decompression;
+- legacy no-header container: no recognized magic, legacy XOR stream from byte zero, then zlib decompression.
 
-New source checks:
-- The official EventHorizon Editor README says compiled mods are placed in the Android `Android/data/com.ZipasGames.EventHorizon/files/Mods` directory and selected in game settings. It does not document which historical container versions the 1.13.2 Android loader accepts: https://github.com/PavelZinchenko/EventHorizon-Editor
-- The community Mod Extractor says its parsing logic is based on `eh_compiler`, DatabaseCodeGenerator and EventHorizon-Editor, and can unpack mods for inspection. This supports using it as an inspection reference, not as proof of successful game activation: https://github.com/TheSodaSoda/Event-Horizon-Mod-Extractor
-- A recent community report describes one different mod failing on Android 1.13.2 build 1819 while working on 1.13.0. This is anecdotal and concerns another mod; it only reinforces that Android/version-specific compatibility should be tested rather than assumed: https://itch.io/post/18104170
+The extractor also documents a type-0 record terminator and record types 1–5. The details and source links are in [EXTRACTOR_FORMAT_FINDINGS.md](EXTRACTOR_FORMAT_FINDINGS.md).
 
-**Conclusion:** do not convert the package by guessing. The exact loader acceptance needs either loader-source evidence for the exact release or a controlled comparison against a known-good mod made for Android 1.13.2.
+This is stronger evidence than the earlier generic legacy-vs-V8 comparison. It confirms that legacy files are intentionally supported by the community parser and must not be rejected merely for not using V8. It still does not establish which branches the exact Android 1.13.2 loader accepts.
+
+The official editor README documents the Android Mods folder and in-game selection, but not historical container compatibility: https://github.com/PavelZinchenko/EventHorizon-Editor
+
+**Next evidence needed:** inspect the first four bytes of the exact uploaded package and compare the result with a known-good mod for the exact Android 1.13.2 build, or inspect authoritative loader source for that build.
 
 ## Task 4 — build a separate recovery candidate
 
 **Status: NOT BUILT.**
 
-No repaired `.ehmod` was generated. The uploaded binary could not be re-opened through the current file-content interface, and binary-analysis execution is temporarily unavailable in this session. Therefore there is no safe way in this pass to inspect the exact header/key envelope and regenerate a valid authenticated package.
+No repaired `.ehmod` has been generated. The exact uploaded binary could not be reopened through the current file-content interface, and binary-analysis execution remains unavailable in this session. Therefore the exact package header, serializer version, full record terminator, and any startup settings cannot safely be rechecked here.
 
-The original package must remain untouched. A future candidate must be created as a separate file and must use the actual format/key/serialization behavior established from the target toolchain. Do not invent a header, encryption key, nonce, GUID, serialization version, or startup record values.
+The original must remain untouched. A candidate must be created as a separate file using the real serializer/container behavior, not guessed keys, headers, nonces, GUIDs, version fields, or settings.
 
 ## Task 5 — validate the candidate
 
-**Status: NOT RUN — blocked because no candidate exists.**
+**Status: NOT RUN — no candidate exists.**
 
-When a real candidate is available, the validation gate must check:
-1. container header and envelope structure;
-2. successful authenticated decode and decompression;
-3. serialization version, record count, and terminator;
+A real candidate must pass:
+1. container/header classification and structural checks;
+2. successful authenticated decode (if V8+) or correct legacy decode, followed by decompression;
+3. internal serialization version, record count, and type-0 termination;
 4. JSON parsing, unique IDs, and cross-record references;
-5. image/asset references and startup/global settings against a known-good 1.13.2 baseline;
-6. Android mod registration and activation, tested separately in the game.
+5. embedded asset references and global/starting settings against a known-good 1.13.2 baseline;
+6. separate Android registration and activation test by the user.
 
-The repository's existing faction JSON workflow only validates source fragments. It does not compile an `.ehmod`, validate every package reference, or launch the Android game.
+The existing GitHub Actions faction-source workflow validates only the 12 standalone faction JSON fragments. It does not compile or validate an `.ehmod` package and does not launch the game.
 
 ## Current result
 
-Task 3 has advanced through source research, but exact target-loader compatibility remains unconfirmed. Tasks 4 and 5 cannot honestly be marked complete: no candidate exists, so no candidate validation or game activation test has occurred. No fixed download is being published in this update.
+Task 3 has advanced: the public extractor source now documents the exact legacy header/no-header and V8 parser branches. Exact Android 1.13.2 loader acceptance remains unproven. Tasks 4 and 5 remain blocked because there is no safe binary candidate to build or validate.
 
-The next required input for a real build is renewed access to the exact uploaded `.ehmod` bytes and an available binary-analysis/build environment, plus a known-good Android 1.13.2 mod or authoritative loader-format evidence. The user's original file remains the source of truth; do not ask for a separate `custom.pack`.
+No fixed download, successful conversion, or in-game activation is claimed. The original user upload remains the source of truth; do not ask for a separate `custom.pack`.
