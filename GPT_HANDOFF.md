@@ -4,62 +4,84 @@
 - Repository: https://github.com/skyehenryprower-ai/voices-of-the-void-event-horizon-mod
 - Target: **Event Horizon: Space RPG 1.13.2**
 - User plays on Android and performs in-game testing. Never claim a runtime test passed unless the user reports it.
-- The user has supplied the original-named file `retromod` in the current conversation. It is present at 21,084,965 bytes with SHA-256 `d53ef75f90685afb334fc755aee9a60170a832bd687e5fe5e9613266c669ad15`. Basic inspection identifies it only as opaque binary data: no recognized standard archive signature or readable record structure was found. This does not establish that it is encrypted or identify its exact format. **Do not ask the user to re-upload this same file.**
-- The earlier `Voices_of_the_Void_TCL_Expansion_1.13.2_named.ehmod` attachment was also opaque in basic inspection. Neither file has been decoded.
+- The user supplied the original-named file `retromod`. It has now been decoded successfully using the game's legacy XOR-obfuscated zlib container format.
+- Source size: 21,084,965 bytes; SHA-256: `d53ef75f90685afb334fc755aee9a60170a832bd687e5fe5e9613266c669ad15`.
+- Recovered mod name: `RetroMod`.
+- Original GUID: `e52750e3-654b-4c15-9d45-39006ffe8e52`.
+- Decoded payload: 23,630,533 bytes.
+- Recovered 1,719 records: 1,493 JSON records (all parsed) and 226 embedded images.
+- A structured extraction ZIP named `RetroMod_extracted_source_audit.zip` was created in the conversation. The original source archive was not modified.
+- The unchanged-payload repack/decode round-trip succeeded byte-for-byte through the reconstructed legacy transform. This does not prove a modified package is accepted by the game.
 
-## Verified repository state (2027-01-01)
-The GitHub repository contains Markdown design/handoff/build documents and 12 small faction JSON files under `FactionExpansion/`. It does **not** contain:
-- a decoded copy of the supplied `retromod` archive;
-- a compatible decoder/encoder or format specification;
-- a compiled `.ehmod` package;
-- a verified rebuilt game database;
-- custom ship art or meshes;
-- a GitHub Release asset.
+## Verified source inventory
+The source archive has:
+- 10 ItemType 14 faction records;
+- 100 ItemType 6 ships;
+- 198 ItemType 8 ship builds;
+- 247 ItemType 1 components;
+- 268 ItemType 10 technology unlocks;
+- 168 ItemType 3 weapon definitions;
+- 122 ItemType 4 ammunition/projectile definitions;
+- 10 ItemType 2 devices;
+- 11 ItemType 5 drone/launchable device definitions;
+- 23 satellites and 28 satellite builds;
+- existing quest/mission-style, loot, encounter/ship-selection, relations, settings and effect records;
+- 226 embedded images.
 
-Earlier repository text claimed that a compiled package had been rebuilt and attached in a prior ChatGPT conversation. That artifact is not available in the current working context and cannot be verified or uploaded from the current repository state. Do not repeat that claim as a current downloadable build.
+See `SOURCE_ARCHIVE_AUDIT.md` for full ItemType counts and record field templates.
 
-## Implemented source files
-The folder `FactionExpansion/` contains 12 standalone ItemType 14 definitions with IDs 720001–720012. Their fields are `ItemType`, `Id`, `Name`, and `Color`. They are a faction-only JSON source patch, not a complete mod package.
+## Current source factions
+1. Armada of Annihilation — 15334
+2. BloodClan — 101
+3. Bydo Empire — 106
+4. DonPachi Corp — 2043
+5. Galactic Defence Force — 140
+6. Infinate Chaos — 5055
+7. Thunder AI Terminators — 17
+8. Thunder AI Scout Squadren — 18
+9. Thunder AI Drone Force — 19
+10. Thunder AI Raider Squadren — 20
 
-Factions:
-1. T.C.L.
-2. Venus Empire
-3. Mars People
-4. Kitsune Clans
-5. Dragon Clans
-6. Reptilian Houses
-7. Gray Collective
-8. Saiyan Empire
-9. Freeza Empire
-10. Giygas Rift Entity (legacy ID 720010 reserved)
-11. Felegios
-12. Insectoids
+The proposed expansion faction IDs 720001–720012 do not collide with those existing ItemType 14 faction IDs.
+
+## Actual record structures observed
+- ItemType 14 faction: `ItemType`, `Id`, `Name`, `Color`, optional `HomeStarDistance`, optional `WanderingShipsDistance`.
+- ItemType 6 ship: `Id`, `Name`, `Faction`, `ShipCategory`, `SizeClass`, `IconImage`, `ModelImage`, `ModelScale`, engine fields, resistances, `Layout`, `Barrels`, `BuiltinDevices`.
+- ItemType 1 component: `Id`, `Name`, `Faction`, `Level`, `DisplayCategory`, `ComponentStatsId`, `CellType`, weapon/ammunition references, icon/color and possible modifications.
+- ItemType 8 ship build: `Id`, `ShipId`, `BuildFaction`, `DifficultyClass`, `Components`, optional availability flags.
+- ItemType 10 technology: `Id`, `ItemId`, `Faction`, `Price`, `Dependencies`, optional `Type` and flags.
+
+## Important integration findings
+- ItemType 14 records in this source do not expose a diplomacy matrix or a named home-star property. Do not add guessed fields. Investigate the separate ItemType 19 relations record, ItemType 101 starting-game settings, ItemType 15 mission/quest records, ItemType 18 encounter/ship-selection records and other supported settings to find actual mechanisms.
+- Ship records use image-name references. Three current ship image references are not embedded in this mod and may be base-game assets; preserve unless verified otherwise.
+- Some existing ship builds reference components not defined in this mod. These may be base-game components and must not be removed without checking the base database.
+- Existing ships/assets can serve as templates, but new records must use unique IDs, valid component references and valid barrel indexes.
+- The archive's legacy serialization can be decoded and unchanged payloads can be repacked and decoded byte-for-byte. A game-accepted modified build is still unverified.
 
 ## Design requirements to preserve
-- T.C.L. is a defensive, industrial rebel faction; dark navy blue/orange palette; home star lore name **Urth**; reclaimed Bydo-inspired stronghold outside the home system, called **Bydo Citadel**.
+- T.C.L. is a defensive industrial rebel faction; dark navy blue/orange palette; home-star lore name **Urth**; reclaimed Bydo-inspired stronghold outside the home system called **Bydo Citadel**.
 - T.C.L. should be close allies with Mars People and Kitsune Clans, friendly/peaceful with Dragon Clans, and defensive rather than needlessly aggressive.
 - Mars People are squid/octopus-inspired and generally peaceful. Kitsune Clans are fox-inspired. Dragon Clans are peaceful unless threatened.
-- Venus Empire is an aggressive, biologically themed colonial power.
+- Venus Empire is an aggressive biologically themed colonial power.
 - Saiyan Empire should feel rugged and early-industrial rather than technologically perfect.
 - Freeza Empire is hierarchical and pragmatic; respectful relations can be possible.
-- Felegios and Insectoids are requested additional species/factions. Proposed faction names: **Felegian Star League** and **Chitin Accord**. These are original expansion concepts, not verified game canon.
+- Felegios and Insectoids are requested additional species/factions. Proposed names: **Felegian Star League** and **Chitin Accord**.
 - Existing ship named **Hunter** must not be confused with the separate orange Bydo Hunter shop-item concept.
-- Requested ship concepts include Black Fly, Space Pyramid, Jaws Dune Eater, Meteor Pod and Bydo Hunter. These remain design targets until actual supported records/assets are added.
-- The former Gigas / Universe 2 geometric fleet has been redesigned as a unique Giygas-inspired red cosmic-ghost space-monster encounter: Distant Echo, Red Apparition, Cosmic Distortion and Rift Heart. It should not receive a conventional seven-ship fleet or routine shop inventory. Keep legacy faction ID 720010 reserved until the real archive schema confirms whether it maps to an encounter, faction, or both. Encounter abilities/rewards remain concepts until supported ItemType/event fields are verified.
+- Requested ship concepts include Black Fly, Space Pyramid, Jaws Dune Eater, Meteor Pod and Bydo Hunter.
+- The former Gigas / Universe 2 geometric fleet has been redesigned as a unique Giygas-inspired red cosmic-ghost space-monster encounter: Distant Echo, Red Apparition, Cosmic Distortion and Rift Heart. It should not receive a conventional seven-ship fleet or routine shop inventory. Keep legacy ID 720010 reserved until actual encounter/faction record relationships are confirmed.
 
-## Remaining work — blocked by missing codec/specification, not by missing upload
-1. Identify the actual `retromod` binary format using a compatible Event Horizon 1.13.2 decoder/encoder, official format documentation, or an editable export from supported tooling. The user already supplied the binary; do not request it again.
-2. Inspect the actual archive format, original GUID, record templates, embedded image assets, and existing IDs.
-3. Integrate the 12 faction definitions without collisions.
-4. Add and validate ship hull/build records, equipment and ammunition, armour/component stats, technology unlocks, encounter fleets/events, and any supported starting-faction/starting-ship configuration.
-5. Investigate game-supported mechanisms for faction diplomacy, named home-star placement, campaign faction selection, and shop/economy entries. Do not claim lore relationships are implemented unless matching supported records are found.
-6. Integrate ship images only using verified game asset formats and valid references. The requested custom visual concepts are not implemented merely by describing them.
-7. Build the final `.ehmod`, run archive/JSON/reference validation, calculate a checksum, then upload the binary as a GitHub Release asset and verify its download URL.
-8. User performs Android in-game testing. Never claim this has happened without the user's report.
+## Remaining work
+1. Integrate the 12 new ItemType 14 faction records, preserving the original GUID and all 1,719 existing records/assets.
+2. Create faction-owned ship, component, weapon, ammunition and technology records using the observed templates and collision-free IDs.
+3. Create ship-build records with valid component and barrel references. Reuse verified in-game art or add correctly formatted image assets.
+4. Verify actual mechanisms for diplomacy, home-star placement, campaign faction selection, economy and Giygas encounter events; do not invent ItemType fields.
+5. Rebuild the legacy archive, decode it again, validate record counts, unique IDs, asset names and cross-record references.
+6. Package a candidate `.ehmod`, checksum it, and only publish a GitHub Release after the artifact is created and verified.
+7. User performs Android in-game testing. Never claim this has happened without the user's report.
 
 ## User workflow constraints
 - User wants finished mod work, not a programming tutorial.
 - User tests on Android; leave emulator testing to the user.
 - Never say “verified in-game” or “fully playable” based only on structural checks.
 - Never claim a file was uploaded to GitHub unless a successful upload/release operation is confirmed.
-- Preserve the user's original archive/GUID and existing content when rebuilding.
+- Preserve the original archive GUID and existing content when rebuilding.
