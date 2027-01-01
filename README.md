@@ -17,6 +17,8 @@ All JSON records parsed successfully. No duplicate IDs were found within the ins
 
 See **[LATEST_UPLOAD_AUDIT.md](LATEST_UPLOAD_AUDIT.md)** for the detailed audit and its limitations.
 
+The community extractor source identifies three container parser branches (V8+, legacy with header, and legacy without header). This narrows the format investigation but does not prove which branches the exact Android 1.13.2 loader accepts. See **[EXTRACTOR_FORMAT_FINDINGS.md](EXTRACTOR_FORMAT_FINDINGS.md)** and **[FIVE_GATE_RECOVERY_STATUS.md](FIVE_GATE_RECOVERY_STATUS.md)**.
+
 ## Expansion factions
 
 The package contains these 12 expansion factions, IDs 720001–720012:
