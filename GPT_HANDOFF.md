@@ -29,7 +29,7 @@ Factions:
 7. Gray Collective
 8. Saiyan Empire
 9. Freeza Empire
-10. Gigas / Universe 2
+10. Giygas Rift Entity (legacy ID 720010 reserved)
 11. Felegios
 12. Insectoids
 
@@ -42,7 +42,7 @@ Factions:
 - Freeza Empire is hierarchical and pragmatic; respectful relations can be possible.
 - Felegios and Insectoids are requested additional species/factions. Proposed faction names: **Felegian Star League** and **Chitin Accord**. These are original expansion concepts, not verified game canon.
 - Existing ship named **Hunter** must not be confused with the separate orange Bydo Hunter shop-item concept.
-- Requested ship concepts include Black Fly, Space Pyramid, Jaws Dune Eater, Meteor Pod and Bydo Hunter. These remain design targets until actual supported records/assets are added.
+- Requested ship concepts include Black Fly, Space Pyramid, Jaws Dune Eater, Meteor Pod and Bydo Hunter. These remain design targets until actual supported records/assets are added.\n- The former Gigas / Universe 2 geometric fleet has been redesigned as a unique Giygas-inspired red cosmic-ghost space-monster encounter: Distant Echo, Red Apparition, Cosmic Distortion and Rift Heart. It should not receive a conventional seven-ship fleet or routine shop inventory. Keep legacy faction ID 720010 reserved until the real archive schema confirms whether it maps to an encounter, faction, or both. Encounter abilities/rewards remain concepts until supported ItemType/event fields are verified.
 
 ## Remaining work — blocked by missing source archive
 1. Obtain the original `retromod` archive or latest editable source package. Do not recreate or overwrite the game database from guessed schemas.
