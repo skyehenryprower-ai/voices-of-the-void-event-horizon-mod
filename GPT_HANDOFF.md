@@ -4,17 +4,19 @@
 - Repository: https://github.com/skyehenryprower-ai/voices-of-the-void-event-horizon-mod
 - Target: **Event Horizon: Space RPG 1.13.2**
 - User plays on Android and performs in-game testing. Never claim a runtime test passed unless the user reports it.
-- A 21,088,394-byte file named `Voices_of_the_Void_TCL_Expansion_1.13.2_named.ehmod` is available as a current conversation attachment. Basic inspection identifies it only as opaque binary data: no recognizable ZIP/container header or readable record strings were found, and byte entropy is 8.0 bits/byte. This does not establish the exact encryption or serialization. The original editable `retromod` source and a compatible decoder/encoder are still missing.
+- The user has supplied the original-named file `retromod` in the current conversation. It is present at 21,084,965 bytes with SHA-256 `d53ef75f90685afb334fc755aee9a60170a832bd687e5fe5e9613266c669ad15`. Basic inspection identifies it only as opaque binary data: no recognized standard archive signature or readable record structure was found. This does not establish that it is encrypted or identify its exact format. **Do not ask the user to re-upload this same file.**
+- The earlier `Voices_of_the_Void_TCL_Expansion_1.13.2_named.ehmod` attachment was also opaque in basic inspection. Neither file has been decoded.
 
-## Verified repository state (2026-12-30)
-The GitHub repository currently contains Markdown design/handoff/build documents and 12 small faction JSON files under `FactionExpansion/`. It does **not** contain:
-- the original `retromod` archive;
+## Verified repository state (2027-01-01)
+The GitHub repository contains Markdown design/handoff/build documents and 12 small faction JSON files under `FactionExpansion/`. It does **not** contain:
+- a decoded copy of the supplied `retromod` archive;
+- a compatible decoder/encoder or format specification;
 - a compiled `.ehmod` package;
-- the claimed 1,685-record rebuilt database;
+- a verified rebuilt game database;
 - custom ship art or meshes;
 - a GitHub Release asset.
 
-Earlier repository text claimed that a compiled artifact named `Voices_of_the_Void_TCL_Expansion_1.13.2_FLEETS.ehmod` had been rebuilt and attached in a prior ChatGPT conversation. That artifact is not available in the current working context and cannot be verified or uploaded from the current repository state. Do not repeat that claim as a current downloadable build.
+Earlier repository text claimed that a compiled package had been rebuilt and attached in a prior ChatGPT conversation. That artifact is not available in the current working context and cannot be verified or uploaded from the current repository state. Do not repeat that claim as a current downloadable build.
 
 ## Implemented source files
 The folder `FactionExpansion/` contains 12 standalone ItemType 14 definitions with IDs 720001–720012. Their fields are `ItemType`, `Id`, `Name`, and `Color`. They are a faction-only JSON source patch, not a complete mod package.
@@ -42,10 +44,11 @@ Factions:
 - Freeza Empire is hierarchical and pragmatic; respectful relations can be possible.
 - Felegios and Insectoids are requested additional species/factions. Proposed faction names: **Felegian Star League** and **Chitin Accord**. These are original expansion concepts, not verified game canon.
 - Existing ship named **Hunter** must not be confused with the separate orange Bydo Hunter shop-item concept.
-- Requested ship concepts include Black Fly, Space Pyramid, Jaws Dune Eater, Meteor Pod and Bydo Hunter. These remain design targets until actual supported records/assets are added.\n- The former Gigas / Universe 2 geometric fleet has been redesigned as a unique Giygas-inspired red cosmic-ghost space-monster encounter: Distant Echo, Red Apparition, Cosmic Distortion and Rift Heart. It should not receive a conventional seven-ship fleet or routine shop inventory. Keep legacy faction ID 720010 reserved until the real archive schema confirms whether it maps to an encounter, faction, or both. Encounter abilities/rewards remain concepts until supported ItemType/event fields are verified.
+- Requested ship concepts include Black Fly, Space Pyramid, Jaws Dune Eater, Meteor Pod and Bydo Hunter. These remain design targets until actual supported records/assets are added.
+- The former Gigas / Universe 2 geometric fleet has been redesigned as a unique Giygas-inspired red cosmic-ghost space-monster encounter: Distant Echo, Red Apparition, Cosmic Distortion and Rift Heart. It should not receive a conventional seven-ship fleet or routine shop inventory. Keep legacy faction ID 720010 reserved until the real archive schema confirms whether it maps to an encounter, faction, or both. Encounter abilities/rewards remain concepts until supported ItemType/event fields are verified.
 
-## Remaining work — blocked by missing source archive
-1. Obtain the original editable `retromod` source archive or a compatible decoder/encoder for the supplied `.ehmod`. Do not recreate or overwrite the game database from guessed schemas.
+## Remaining work — blocked by missing codec/specification, not by missing upload
+1. Identify the actual `retromod` binary format using a compatible Event Horizon 1.13.2 decoder/encoder, official format documentation, or an editable export from supported tooling. The user already supplied the binary; do not request it again.
 2. Inspect the actual archive format, original GUID, record templates, embedded image assets, and existing IDs.
 3. Integrate the 12 faction definitions without collisions.
 4. Add and validate ship hull/build records, equipment and ammunition, armour/component stats, technology unlocks, encounter fleets/events, and any supported starting-faction/starting-ship configuration.
